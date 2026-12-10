@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button, Container, CTA, Eyebrow, PhotoCard, Rating, SectionHeading } from "@/components/ui";
+import Stories from "@/components/Stories";
+import { Button, Container, CTA, Eyebrow, PhotoCard, SectionHeading } from "@/components/ui";
 import { common, pages, shared } from "@/data";
 
 const sparkles = [
@@ -10,7 +11,8 @@ const sparkles = [
 
 export default function Home() {
   const { Hero, About, Treatments, Stats, Process, Services, Testimonials, Blog } = pages.home;
-  const { treatments, services, testimonials, posts, processSteps } = shared;
+  const { treatments, services, testimonials, posts } = shared;
+  const [featured, ...more] = posts.slice(0, Blog.limit);
 
   return (
     <>
@@ -120,20 +122,31 @@ export default function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="relative isolate overflow-hidden py-16 sm:py-24">
-        <Image src={Process.image} alt="" fill sizes="100vw" className="kenburns -z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-cream/55" aria-hidden />
+      <section className="overflow-hidden bg-[#faf7f1] py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow={Process.eyebrow} title={Process.title} accent={Process.accent} />
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.slice(0, Process.limit).map((s, i) => (
-              <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className="glass-frame rounded-3xl p-6">
-                <span className="font-serif text-4xl text-rose">0{i + 1}</span>
-                <h3 className="mt-2 text-lg font-bold">{s.title}</h3>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10"><Button href={Process.button.href}>{Process.button.label}</Button></div>
+          <SectionHeading center {...Process} />
+          <div className="relative mt-12">
+            {/* gold arc that links the four steps */}
+            <svg viewBox="0 0 1200 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-12 hidden h-48 w-full text-gold/60 lg:block" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+              <path d="M0 120 C 100 -20, 200 -20, 300 100 S 500 220, 600 100 S 800 -20, 900 100 S 1100 220, 1200 80" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <ol className="relative grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {Process.steps.map((s, i) => (
+                <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className={`text-center ${i % 2 ? "lg:mt-12" : ""}`}>
+                  <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#faf7f1] p-1.5">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-xl">
+                      <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
+                    </div>
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold">
+                    <span className="text-rose">0{i + 1}</span> - {s.title}
+                  </h3>
+                  <p className="mx-auto mt-2 max-w-60 text-sm leading-relaxed text-ink/75">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="mt-12 text-center"><Button href={Process.button.href} variant="outline">{Process.button.label} →</Button></div>
         </Container>
       </section>
 
@@ -150,43 +163,59 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="bg-sand/60 py-14 sm:py-24">
+      <section className="overflow-hidden bg-[#f7ede5] py-14 sm:py-24">
         <Container>
           <SectionHeading center {...Testimonials} />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {testimonials.slice(0, Testimonials.limit).map((t, i) => (
-              <figure key={t.name} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className="overflow-hidden rounded-3xl bg-white shadow-sm">
-                <div className="relative aspect-[4/3]">
-                  <Image src={t.image} alt={t.name} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <Rating value={t.rating} />
-                  <blockquote className="mt-3 text-sm leading-relaxed text-ink/85">“{t.text}”</blockquote>
-                  <figcaption className="mt-4 text-sm"><strong className="text-plum">{t.name}</strong> · {t.treatment}</figcaption>
-                </div>
-              </figure>
-            ))}
-          </div>
+          <Stories {...Testimonials} items={testimonials} star={common.Icons.star} ratingAria={common.Labels.ratingAria} />
         </Container>
       </section>
 
       {/* BLOG */}
-      <section className="py-14 sm:py-24">
+      <section className="bg-[#faf7f1] pt-14 sm:pt-24">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow={Blog.eyebrow} title={Blog.title} accent={Blog.accent} />
-            <Button href={Blog.button.href} variant="outline">{Blog.button.label}</Button>
+            <Button href={Blog.button.href} variant="outline">{Blog.button.label} →</Button>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {posts.slice(0, Blog.limit).map((p, i) => (
-              <Link key={p.slug} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} href={`/blog/${p.slug}`} className="group">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-3xl">
-                  <Image src={p.image} alt={p.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <article data-reveal="left">
+              <Link href={`/blog/${featured.slug}`} className="group block">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+                  <Image src={featured.image} alt={featured.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-rose-deep">{p.category}</p>
-                <h3 className="mt-1 text-xl font-bold transition group-hover:text-rose-deep">{p.title}</h3>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-rose-deep">{featured.category} · {featured.read}</p>
+                <h3 className="mt-2 text-2xl font-bold leading-snug transition group-hover:text-rose-deep sm:text-3xl">{featured.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink/75">{featured.excerpt}</p>
+                <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
+                  {featured.authorImage && (
+                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full">
+                      <Image src={featured.authorImage} alt="" fill sizes="44px" className="object-cover object-top" />
+                    </span>
+                  )}
+                  <span>
+                    <strong className="block text-plum">{featured.author}</strong>
+                    <span className="text-ink/60">{featured.authorRole} · {featured.date}</span>
+                  </span>
+                  <span className="ml-auto font-semibold text-rose-deep">{Blog.readMore} →</span>
+                </div>
               </Link>
-            ))}
+            </article>
+            <ul className="divide-y divide-rose/20">
+              {more.map((p, i) => (
+                <li key={p.slug} data-reveal="right" style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className="py-5 first:pt-0">
+                  <Link href={`/blog/${p.slug}`} className="group flex gap-4 sm:gap-5">
+                    <div className="relative aspect-square w-24 shrink-0 self-start overflow-hidden rounded-xl sm:aspect-[4/3] sm:w-48">
+                      <Image src={p.image} alt={p.title} fill sizes="(min-width: 640px) 12rem, 6rem" className="object-cover transition duration-700 group-hover:scale-105" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-rose-deep">{p.category} · {p.read}</p>
+                      <h3 className="mt-1.5 text-base font-bold leading-snug transition group-hover:text-rose-deep sm:text-xl">{p.title}</h3>
+                      <p className="mt-2 text-xs text-ink/60">{p.author} · {p.date}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>

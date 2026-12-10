@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, CTA, PageHero, SectionHeading } from "@/components/ui";
+import { Container, CTA, PageHero, PhotoTile, SectionHeading } from "@/components/ui";
 import { pages } from "@/data";
 
 const page = pages.about;
@@ -12,33 +12,36 @@ export default function About() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="py-14 sm:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal="left" className="relative mx-auto aspect-[1070/1125] w-full max-w-xl overflow-hidden rounded-3xl">
-            <Image src={Story.image} alt={Story.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-          </div>
-          <div data-reveal="right">
+
+      <section className="relative overflow-hidden bg-[#faf7f1]">
+        <div data-reveal="left" className="relative aspect-[1070/1125] w-full lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[52%]">
+          <Image src={Story.image} alt={Story.imageAlt} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-right" />
+        </div>
+        <Container className="relative flex items-center py-14 lg:min-h-[40rem] lg:justify-end">
+          <div data-reveal="right" className="lg:w-[42%]">
             <SectionHeading title={Story.title} accent={Story.accent} text={Story.text} />
-            <dl className="mt-8 grid grid-cols-3 gap-2 text-center sm:gap-4">
+            <dl className="mt-8 grid grid-cols-3 gap-3 text-center">
               {Story.stats.map(({ value, label }) => (
-                <div key={label} className="rounded-2xl bg-rose-soft/60 px-1 py-4 sm:px-4">
+                <div key={label} className="rounded-t-full rounded-b-2xl border border-gold/60 px-1 pb-4 pt-8">
                   <dt data-count className="font-serif text-2xl font-bold text-rose-deep sm:text-3xl">{value}</dt>
-                  <dd className="text-[10px] uppercase tracking-wider text-ink/60 sm:text-xs sm:tracking-widest">{label}</dd>
+                  <dd className="text-xs uppercase tracking-wider text-ink/60">{label}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </Container>
       </section>
+
       <section className="bg-sand/60 py-14 sm:py-24">
         <Container>
           <SectionHeading center title={Values.title} accent={Values.accent} />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {Values.items.map((v, i) => (
-              <div key={v.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className="rounded-3xl bg-white p-8 text-center shadow-sm">
-                <span className="text-4xl">{v.icon}</span>
-                <h3 className="mt-4 text-xl font-bold">{v.title}</h3>
-                <p className="mt-2 text-sm text-ink/75">{v.text}</p>
+              <div key={v.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties}>
+                <PhotoTile image={v.image} alt={v.title}>
+                  <h3 className="text-2xl font-bold !text-white">{v.title}</h3>
+                  <p className="mt-1 text-sm text-white/85">{v.text}</p>
+                </PhotoTile>
               </div>
             ))}
           </div>
