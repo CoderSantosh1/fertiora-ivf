@@ -1,0 +1,1249 @@
+{
+  "common": {
+    "Metadata": {
+      "title": "Fertiora | Creating Family Dreams",
+      "titleTemplate": "%s | Fertiora IVF",
+      "description": "Fertiora is a holistic IVF sanctuary. For over 25 years our fertility specialists have combined advanced reproductive science with deeply personal care.",
+      "language": "en"
+    },
+    "Header": {
+      "logoText": "Fertiora",
+      "navigation": [
+        {
+          "label": "About Us",
+          "children": [
+            {
+              "label": "About",
+              "href": "/about"
+            },
+            {
+              "label": "Doctors",
+              "href": "/doctors"
+            },
+            {
+              "label": "Locations",
+              "href": "/locations"
+            }
+          ]
+        },
+        {
+          "label": "Treatments",
+          "children": [
+            {
+              "label": "IVF",
+              "href": "/treatments/ivf"
+            },
+            {
+              "label": "IUI",
+              "href": "/treatments/iui"
+            },
+            {
+              "label": "ICSI",
+              "href": "/treatments/icsi"
+            },
+            {
+              "label": "Egg Freezing",
+              "href": "/treatments/egg-freezing"
+            },
+            {
+              "label": "Embryo Freezing",
+              "href": "/treatments/embryo-freezing"
+            }
+          ]
+        },
+        {
+          "label": "Services",
+          "children": [
+            {
+              "label": "Assessment",
+              "href": "/services/assessment"
+            },
+            {
+              "label": "Testing",
+              "href": "/services/testing"
+            },
+            {
+              "label": "Consultation",
+              "href": "/services/consultation"
+            },
+            {
+              "label": "Donor Programs",
+              "href": "/services/donor-programs"
+            }
+          ]
+        },
+        {
+          "label": "Resources",
+          "children": [
+            {
+              "label": "IVF Process",
+              "href": "/resources/ivf-process"
+            },
+            {
+              "label": "Success Rates",
+              "href": "/resources/success-rates"
+            },
+            {
+              "label": "FAQs",
+              "href": "/resources/faqs"
+            },
+            {
+              "label": "Testimonials",
+              "href": "/resources/testimonials"
+            }
+          ]
+        },
+        {
+          "label": "Blog",
+          "href": "/blog"
+        }
+      ],
+      "cta": {
+        "label": "Book Consultation",
+        "href": "/contact"
+      },
+      "labels": {
+        "mainNav": "Main",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "logoHome": "home"
+      }
+    },
+    "Footer": {
+      "logoText": "Fertiora",
+      "description": "Guided by science, led by heart. A holistic IVF sanctuary creating family dreams for over 25 years.",
+      "phone": "+1 (555) 010-2400",
+      "email": "care@fertiora.com",
+      "columns": [
+        {
+          "title": "About Us",
+          "links": [
+            {
+              "label": "About",
+              "href": "/about"
+            },
+            {
+              "label": "Doctors",
+              "href": "/doctors"
+            },
+            {
+              "label": "Locations",
+              "href": "/locations"
+            }
+          ]
+        },
+        {
+          "title": "Treatments",
+          "links": [
+            {
+              "label": "IVF",
+              "href": "/treatments/ivf"
+            },
+            {
+              "label": "IUI",
+              "href": "/treatments/iui"
+            },
+            {
+              "label": "ICSI",
+              "href": "/treatments/icsi"
+            },
+            {
+              "label": "Egg Freezing",
+              "href": "/treatments/egg-freezing"
+            },
+            {
+              "label": "Embryo Freezing",
+              "href": "/treatments/embryo-freezing"
+            }
+          ]
+        },
+        {
+          "title": "Services",
+          "links": [
+            {
+              "label": "Assessment",
+              "href": "/services/assessment"
+            },
+            {
+              "label": "Testing",
+              "href": "/services/testing"
+            },
+            {
+              "label": "Consultation",
+              "href": "/services/consultation"
+            },
+            {
+              "label": "Donor Programs",
+              "href": "/services/donor-programs"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "links": [
+            {
+              "label": "IVF Process",
+              "href": "/resources/ivf-process"
+            },
+            {
+              "label": "Success Rates",
+              "href": "/resources/success-rates"
+            },
+            {
+              "label": "FAQs",
+              "href": "/resources/faqs"
+            },
+            {
+              "label": "Testimonials",
+              "href": "/resources/testimonials"
+            }
+          ]
+        }
+      ],
+      "bottomLinks": [
+        {
+          "label": "Blog",
+          "href": "/blog"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ],
+      "copyright": "© 2026 Fertiora IVF. All rights reserved."
+    },
+    "CtaBanner": {
+      "image": "/images/home/cta-bg.webp",
+      "title": "Begin your",
+      "accent": "family story",
+      "primary": {
+        "label": "Book Consultation",
+        "href": "/contact"
+      },
+      "secondary": {
+        "label": "Read FAQs",
+        "href": "/resources/faqs"
+      }
+    },
+    "NotFound": {
+      "code": "404",
+      "title": "Page not found",
+      "button": {
+        "label": "Back home",
+        "href": "/"
+      }
+    },
+    "Labels": {
+      "breadcrumbHome": "Home",
+      "breadcrumbAria": "Breadcrumb",
+      "ratingAria": "out of 5 stars"
+    },
+    "Icons": {
+      "address": "📍",
+      "phone": "📞",
+      "hours": "🕗",
+      "email": "✉️",
+      "check": "✓",
+      "star": "★",
+      "badges": {
+        "care": "M16 14.5c-2-2.6-6-1.4-6 1.6 0 2.4 3.2 4.4 6 6.4 2.8-2 6-4 6-6.4 0-3-4-4.2-6-1.6ZM3 21c3 1 5 3 7 6M29 21c-3 1-5 3-7 6",
+        "lotus": "M16 6c3 3 3 9 0 14-3-5-3-11 0-14ZM6 11c5 0 8 4 10 9-5 0-9-3-10-9ZM26 11c-5 0-8 4-10 9 5 0 9-3 10-9ZM8 24h16"
+      }
+    }
+  },
+  "shared": {
+    "treatments": [
+      {
+        "slug": "ivf",
+        "title": "In Vitro Fertilisation (IVF)",
+        "tagline": "Science-led care for building your family",
+        "icon": "🌸",
+        "intro": "IVF combines an egg and sperm in our embryology laboratory, then transfers a healthy embryo to the uterus. It is our most comprehensive treatment and the foundation of our 25 years of care.",
+        "highlights": [
+          "Personalised stimulation protocols",
+          "Time-lapse embryo monitoring",
+          "Optional PGT-A genetic screening",
+          "Single-embryo transfer for safer pregnancies"
+        ],
+        "steps": [
+          {
+            "title": "Stimulation",
+            "text": "Gentle medication helps several eggs mature, monitored by ultrasound and bloodwork."
+          },
+          {
+            "title": "Egg retrieval",
+            "text": "A short, comfortable procedure under light sedation."
+          },
+          {
+            "title": "Fertilisation",
+            "text": "Eggs are fertilised and embryos grow in our lab for 3–5 days."
+          },
+          {
+            "title": "Embryo transfer",
+            "text": "The best embryo is placed in the uterus, followed by a pregnancy test."
+          }
+        ],
+        "idealFor": [
+          "Blocked or damaged tubes",
+          "Endometriosis",
+          "Unexplained infertility",
+          "Age-related fertility decline"
+        ],
+        "shortTitle": "IVF",
+        "image": "/images/treatments/ivf.webp"
+      },
+      {
+        "slug": "iui",
+        "title": "Intrauterine Insemination (IUI)",
+        "tagline": "A gentle first step, closer to nature",
+        "icon": "🌿",
+        "intro": "IUI places specially prepared sperm directly into the uterus around ovulation. It is a less invasive and more affordable option for many couples and individuals.",
+        "highlights": [
+          "Minimal medication options",
+          "Quick, painless procedure",
+          "Suitable for donor sperm",
+          "Lower cost than IVF"
+        ],
+        "steps": [
+          {
+            "title": "Cycle tracking",
+            "text": "We monitor your natural or mildly stimulated cycle."
+          },
+          {
+            "title": "Sperm preparation",
+            "text": "Sperm is washed and concentrated in our lab."
+          },
+          {
+            "title": "Insemination",
+            "text": "A few minutes in clinic, with no anaesthesia needed."
+          },
+          {
+            "title": "Two-week wait",
+            "text": "Supportive guidance until your pregnancy test."
+          }
+        ],
+        "idealFor": [
+          "Mild male-factor infertility",
+          "Cervical factors",
+          "Donor sperm use",
+          "Ovulation concerns"
+        ],
+        "shortTitle": "IUI",
+        "image": "/images/treatments/iui.webp"
+      },
+      {
+        "slug": "icsi",
+        "title": "Intracytoplasmic Sperm Injection (ICSI)",
+        "tagline": "Precision where it matters most",
+        "icon": "🔬",
+        "intro": "ICSI is a micro-manipulation technique where a single healthy sperm is injected directly into an egg, helping overcome severe male-factor infertility.",
+        "highlights": [
+          "Single-sperm precision",
+          "Performed by senior embryologists",
+          "Works with surgically retrieved sperm",
+          "Combined with IVF cycle"
+        ],
+        "steps": [
+          {
+            "title": "Egg retrieval",
+            "text": "As with a standard IVF cycle."
+          },
+          {
+            "title": "Sperm selection",
+            "text": "The best sperm is chosen under high magnification."
+          },
+          {
+            "title": "Injection",
+            "text": "One sperm is injected into each mature egg."
+          },
+          {
+            "title": "Transfer",
+            "text": "Resulting embryos are cultured and transferred."
+          }
+        ],
+        "idealFor": [
+          "Low sperm count or motility",
+          "Previous failed fertilisation",
+          "Frozen or surgical sperm",
+          "Genetic testing cycles"
+        ],
+        "shortTitle": "ICSI",
+        "image": "/images/treatments/icsi.webp"
+      },
+      {
+        "slug": "egg-freezing",
+        "title": "Egg Freezing",
+        "tagline": "Protect your future, on your timeline",
+        "icon": "❄️",
+        "intro": "Egg freezing preserves your fertility at its current potential, giving you freedom to plan your family when the time is right for you.",
+        "highlights": [
+          "Vitrification flash-freezing",
+          "Secure long-term storage",
+          "Medical and elective options",
+          "Flexible storage plans"
+        ],
+        "steps": [
+          {
+            "title": "Fertility assessment",
+            "text": "AMH, antral follicle count and a personal consultation."
+          },
+          {
+            "title": "Stimulation",
+            "text": "About 10–12 days of monitored medication."
+          },
+          {
+            "title": "Retrieval",
+            "text": "Quick, comfortable retrieval under sedation."
+          },
+          {
+            "title": "Vitrification",
+            "text": "Eggs are frozen and securely stored."
+          }
+        ],
+        "idealFor": [
+          "Career or life planning",
+          "Before cancer treatment",
+          "Diminished reserve",
+          "No current partner"
+        ],
+        "shortTitle": "Egg Freezing",
+        "image": "/images/treatments/egg-freezing.webp"
+      },
+      {
+        "slug": "embryo-freezing",
+        "title": "Embryo Freezing",
+        "tagline": "Every embryo, safely preserved",
+        "icon": "💎",
+        "intro": "Surplus healthy embryos can be frozen for future transfers, giving you more chances without repeating a full stimulation cycle.",
+        "highlights": [
+          "Frozen embryo transfers",
+          "Excellent survival rates",
+          "Reduces repeat stimulation",
+          "Secure monitored storage"
+        ],
+        "steps": [
+          {
+            "title": "Embryo culture",
+            "text": "Embryos grow to blastocyst stage in the lab."
+          },
+          {
+            "title": "Grading",
+            "text": "Our embryologists grade each embryo with care."
+          },
+          {
+            "title": "Vitrification",
+            "text": "Healthy embryos are frozen with ultra-rapid cooling."
+          },
+          {
+            "title": "Future transfer",
+            "text": "Thaw and transfer in a prepared, natural-like cycle."
+          }
+        ],
+        "idealFor": [
+          "Completed IVF cycles",
+          "Delayed transfer",
+          "Genetic testing results pending",
+          "Future siblings"
+        ],
+        "shortTitle": "Embryo Freezing",
+        "image": "/images/treatments/embryo-freezing.webp"
+      }
+    ],
+    "services": [
+      {
+        "slug": "assessment",
+        "title": "Fertility Assessment",
+        "tagline": "Understand where you are, clearly",
+        "icon": "🌼",
+        "intro": "A complete picture of your reproductive health, reviewed with you in plain language.",
+        "highlights": [
+          "Ovarian reserve evaluation",
+          "Ultrasound scan",
+          "Hormone profile",
+          "Personal treatment roadmap"
+        ],
+        "steps": [
+          {
+            "title": "Intake",
+            "text": "Share your history with our care coordinator."
+          },
+          {
+            "title": "Evaluation",
+            "text": "Scans and bloodwork in a single visit."
+          },
+          {
+            "title": "Review",
+            "text": "Your specialist explains every result."
+          }
+        ],
+        "idealFor": [
+          "Trying for 6–12 months",
+          "Irregular cycles",
+          "Planning ahead"
+        ],
+        "shortTitle": "Assessment",
+        "image": "/images/services/assessment.webp"
+      },
+      {
+        "slug": "testing",
+        "title": "Diagnostic Testing",
+        "tagline": "Precise answers from our in-house lab",
+        "icon": "🧪",
+        "intro": "Advanced diagnostics for both partners, with fast results from our accredited laboratory.",
+        "highlights": [
+          "Semen analysis",
+          "Hysterosalpingography",
+          "Genetic carrier screening",
+          "Endometrial receptivity"
+        ],
+        "steps": [
+          {
+            "title": "Book",
+            "text": "Choose the tests you need."
+          },
+          {
+            "title": "Sample",
+            "text": "Quick, private collection."
+          },
+          {
+            "title": "Results",
+            "text": "Reviewed within days."
+          }
+        ],
+        "idealFor": [
+          "Unexplained infertility",
+          "Recurrent loss",
+          "Family genetic history"
+        ],
+        "shortTitle": "Testing",
+        "image": "/images/services/testing.webp"
+      },
+      {
+        "slug": "consultation",
+        "title": "Expert Consultation",
+        "tagline": "A conversation, not a checklist",
+        "icon": "💬",
+        "intro": "Meet a fertility specialist in person or online for unhurried, personalised guidance.",
+        "highlights": [
+          "In-clinic and virtual visits",
+          "Couples and individuals welcome",
+          "Written care plan",
+          "Transparent cost estimate"
+        ],
+        "steps": [
+          {
+            "title": "Request",
+            "text": "Pick a time that suits you."
+          },
+          {
+            "title": "Meet",
+            "text": "60 minutes with your specialist."
+          },
+          {
+            "title": "Plan",
+            "text": "Leave with clear next steps."
+          }
+        ],
+        "idealFor": [
+          "First-time patients",
+          "Second opinions",
+          "International patients"
+        ],
+        "shortTitle": "Consultation",
+        "image": "/images/services/consultation.webp"
+      },
+      {
+        "slug": "donor-programs",
+        "title": "Donor Programs",
+        "tagline": "Compassionate paths to parenthood",
+        "icon": "🤍",
+        "intro": "Carefully screened egg, sperm and embryo donor programs, with counselling and legal guidance throughout.",
+        "highlights": [
+          "Rigorous donor screening",
+          "Anonymous and known options",
+          "Psychological counselling",
+          "Legal support"
+        ],
+        "steps": [
+          {
+            "title": "Counselling",
+            "text": "Explore options with our team."
+          },
+          {
+            "title": "Matching",
+            "text": "Find a donor aligned with your preferences."
+          },
+          {
+            "title": "Treatment",
+            "text": "Begin your cycle with full support."
+          }
+        ],
+        "idealFor": [
+          "Diminished reserve",
+          "Same-sex couples",
+          "Single parents by choice",
+          "Genetic concerns"
+        ],
+        "shortTitle": "Donor Programs",
+        "image": "/images/services/donor-programs.webp"
+      }
+    ],
+    "doctors": [
+      {
+        "name": "Dr. Amelia Hartwell",
+        "role": "Medical Director, Reproductive Endocrinologist",
+        "years": "25+ years",
+        "bio": "Founder of Fertiora and a pioneer of personalised IVF protocols.",
+        "image": "/images/doctors/doctor-1.webp"
+      },
+      {
+        "name": "Dr. Rohan Mehta",
+        "role": "Senior Fertility Specialist",
+        "years": "18 years",
+        "bio": "Focused on male-factor infertility and ICSI innovation.",
+        "image": "/images/doctors/doctor-2.webp"
+      },
+      {
+        "name": "Dr. Sofia Alvarez",
+        "role": "Lead Embryologist",
+        "years": "15 years",
+        "bio": "Oversees our time-lapse embryo laboratory and freezing programs.",
+        "image": "/images/doctors/doctor-3.webp"
+      },
+      {
+        "name": "Dr. Priya Nair",
+        "role": "Reproductive Surgeon",
+        "years": "14 years",
+        "bio": "Specialises in minimally invasive fertility surgery.",
+        "image": "/images/doctors/doctor-4.webp"
+      }
+    ],
+    "locations": [
+      {
+        "city": "Downtown Sanctuary",
+        "address": "120 Orchid Lane, Suite 400",
+        "phone": "+1 (555) 010-2400",
+        "hours": "Mon–Sat, 8am – 6pm",
+        "flagship": true,
+        "image": "/images/locations/location-1.webp"
+      },
+      {
+        "city": "Garden Court",
+        "address": "48 Olive Grove Road",
+        "phone": "+1 (555) 010-2410",
+        "hours": "Mon–Fri, 9am – 5pm",
+        "flagship": false,
+        "image": "/images/locations/location-2.webp"
+      },
+      {
+        "city": "Riverside Clinic",
+        "address": "9 Riverside Terrace",
+        "phone": "+1 (555) 010-2420",
+        "hours": "Mon–Sat, 8am – 4pm",
+        "flagship": false,
+        "image": "/images/locations/location-3.webp"
+      }
+    ],
+    "testimonials": [
+      {
+        "name": "Emily & James",
+        "text": "After three years of trying, Fertiora treated us like family. Our daughter is now one year old.",
+        "treatment": "IVF",
+        "image": "/images/testimonials/t1.webp",
+        "rating": 5
+      },
+      {
+        "name": "Aisha K.",
+        "text": "I froze my eggs at 34 and felt supported, never rushed. The team explained everything with such kindness.",
+        "treatment": "Egg Freezing",
+        "image": "/images/testimonials/t2.webp",
+        "rating": 5
+      },
+      {
+        "name": "Marcus & Daniel",
+        "text": "Their donor program guided us with care and respect every step of the way.",
+        "treatment": "Donor Program",
+        "image": "/images/testimonials/t3.webp",
+        "rating": 5
+      },
+      {
+        "name": "Sara L.",
+        "text": "Science and heart, truly. I always knew exactly what was happening and why.",
+        "treatment": "ICSI",
+        "image": "/images/testimonials/t4.webp",
+        "rating": 5
+      },
+      {
+        "name": "Neha & Arjun",
+        "text": "Our frozen embryo transfer worked on the first try. We are forever grateful.",
+        "treatment": "Embryo Freezing",
+        "image": "/images/testimonials/t5.webp",
+        "rating": 5
+      },
+      {
+        "name": "Claire D.",
+        "text": "IUI was gentle and affordable, and it worked for us. Thank you Fertiora.",
+        "treatment": "IUI",
+        "image": "/images/testimonials/t6.webp",
+        "rating": 5
+      }
+    ],
+    "posts": [
+      {
+        "slug": "what-to-expect-first-ivf-cycle",
+        "title": "What to Expect in Your First IVF Cycle",
+        "category": "IVF",
+        "date": "March 12, 2026",
+        "read": "6 min read",
+        "excerpt": "A calm, step-by-step walkthrough of your first cycle, from consultation to the pregnancy test.",
+        "body": [
+          "Beginning IVF can feel overwhelming, but knowing the road ahead makes every step gentler. Your journey begins with a consultation where your specialist reviews your history and designs a protocol around you.",
+          "Stimulation usually lasts 10–12 days. You will visit the clinic several times for ultrasounds and bloodwork so we can fine-tune your medication.",
+          "On retrieval day you will be lightly sedated for a procedure that takes around 20 minutes. Most patients go home within a couple of hours.",
+          "Embryos then grow in our laboratory. When ready, the best embryo is transferred in a quick, comfortable visit, followed by a pregnancy test about two weeks later.",
+          "Whatever the outcome, our team and counsellors are with you the whole way."
+        ],
+        "image": "/images/blog/what-to-expect-first-ivf-cycle.webp"
+      },
+      {
+        "slug": "egg-freezing-when-to-start",
+        "title": "Egg Freezing: When Is the Right Time?",
+        "category": "Egg Freezing",
+        "date": "February 20, 2026",
+        "read": "5 min read",
+        "excerpt": "Age, ovarian reserve and life plans, and how to decide what is right for you.",
+        "body": [
+          "Egg quality and quantity decline gradually with age, so earlier freezing generally means better outcomes.",
+          "An AMH blood test and antral follicle count give a snapshot of your reserve and help us advise on timing.",
+          "Freezing is not a guarantee, but it can offer real peace of mind and flexibility.",
+          "Book an assessment to discuss your personal timeline with a specialist."
+        ],
+        "image": "/images/blog/egg-freezing-when-to-start.webp"
+      },
+      {
+        "slug": "nutrition-for-fertility",
+        "title": "Nourishing Your Body for Fertility",
+        "category": "Wellness",
+        "date": "January 28, 2026",
+        "read": "4 min read",
+        "excerpt": "Simple, evidence-based nutrition habits that support reproductive health.",
+        "body": [
+          "A balanced Mediterranean-style diet rich in vegetables, whole grains, healthy fats and lean protein supports hormonal balance.",
+          "Folic acid, vitamin D and omega-3s are commonly recommended when trying to conceive.",
+          "Moderating caffeine and alcohol, staying active and sleeping well all play a part.",
+          "Always speak with your specialist before starting supplements."
+        ],
+        "image": "/images/blog/nutrition-for-fertility.webp"
+      },
+      {
+        "slug": "understanding-male-fertility",
+        "title": "Understanding Male Fertility",
+        "category": "Male Factor",
+        "date": "January 9, 2026",
+        "read": "5 min read",
+        "excerpt": "Male factors contribute to around half of infertility cases. Here is what you should know.",
+        "body": [
+          "A simple semen analysis is one of the first and most informative tests in a fertility work-up.",
+          "Lifestyle, heat exposure, smoking and stress can influence sperm quality.",
+          "Treatments like ICSI can overcome even severe male-factor issues.",
+          "Early testing saves time and reduces anxiety for both partners."
+        ],
+        "image": "/images/blog/understanding-male-fertility.webp"
+      },
+      {
+        "slug": "emotional-wellbeing-during-treatment",
+        "title": "Emotional Wellbeing During Fertility Treatment",
+        "category": "Wellness",
+        "date": "December 15, 2025",
+        "read": "4 min read",
+        "excerpt": "Practical ways to care for your mind while you care for your body.",
+        "body": [
+          "Fertility treatment is an emotional journey, and it is normal to feel hope and worry in the same day.",
+          "Counselling, mindfulness and honest conversations with your partner can all help.",
+          "Our on-site counsellors are available to every patient at no extra charge."
+        ],
+        "image": "/images/blog/emotional-wellbeing-during-treatment.webp"
+      },
+      {
+        "slug": "frozen-embryo-transfer-explained",
+        "title": "Frozen Embryo Transfer, Explained",
+        "category": "Embryo Freezing",
+        "date": "November 30, 2025",
+        "read": "5 min read",
+        "excerpt": "Why frozen transfers are often as successful as fresh, and how the process works.",
+        "body": [
+          "Thanks to vitrification, embryos survive thawing at rates above 95%.",
+          "A frozen transfer lets your body recover from stimulation and your uterus be perfectly prepared.",
+          "Many patients find the process calmer and gentler than a fresh cycle."
+        ],
+        "image": "/images/blog/frozen-embryo-transfer-explained.webp"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How long does an IVF cycle take?",
+        "a": "A typical cycle takes about 4–6 weeks from the start of stimulation to the pregnancy test, with most of that time spent on gentle, monitored medication."
+      },
+      {
+        "q": "Is IVF painful?",
+        "a": "Most patients describe mild discomfort. Egg retrieval is performed under light sedation, so you will not feel it."
+      },
+      {
+        "q": "How many cycles might I need?",
+        "a": "It varies by age and diagnosis. During your consultation we will give you an honest estimate based on your own results."
+      },
+      {
+        "q": "What does IVF cost?",
+        "a": "We provide a transparent, itemised estimate after your consultation, and offer flexible payment plans."
+      },
+      {
+        "q": "Can I freeze my eggs if I am in my late thirties?",
+        "a": "Yes. Results are best the earlier you freeze, but many women benefit. An assessment will show your ovarian reserve."
+      },
+      {
+        "q": "Do you support same-sex couples and single parents?",
+        "a": "Absolutely. Every family is welcome, and our donor programs are designed for all paths to parenthood."
+      }
+    ],
+    "processSteps": [
+      {
+        "title": "Initial Consultation",
+        "text": "Meet your specialist, review your history and set goals together."
+      },
+      {
+        "title": "Testing & Planning",
+        "text": "Hormone, ultrasound and semen testing build your personal protocol."
+      },
+      {
+        "title": "Ovarian Stimulation",
+        "text": "About 10–12 days of gentle, monitored medication."
+      },
+      {
+        "title": "Egg Retrieval",
+        "text": "A short procedure under light sedation."
+      },
+      {
+        "title": "Fertilisation & Culture",
+        "text": "Embryos develop in our time-lapse laboratory."
+      },
+      {
+        "title": "Embryo Transfer",
+        "text": "The healthiest embryo is transferred in a calm, quick visit."
+      },
+      {
+        "title": "Pregnancy Test",
+        "text": "A blood test about 10–14 days later, with support whichever the result."
+      }
+    ],
+    "successRates": [
+      {
+        "age": "Under 35",
+        "rate": 68
+      },
+      {
+        "age": "35 – 37",
+        "rate": 55
+      },
+      {
+        "age": "38 – 40",
+        "rate": 41
+      },
+      {
+        "age": "41 – 42",
+        "rate": 26
+      },
+      {
+        "age": "Over 42",
+        "rate": 12
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "Hero": {
+        "titleLines": [
+          "Creating",
+          "Family"
+        ],
+        "accent": "Dreams",
+        "text": "A holistic IVF sanctuary where advanced reproductive science meets deeply personal care.",
+        "primary": {
+          "label": "Book Consultation",
+          "href": "/contact"
+        },
+        "secondary": {
+          "label": "Explore the IVF Process",
+          "href": "/resources/ivf-process"
+        },
+        "image": "/images/home/hero-bg.webp",
+        "imageAlt": "Expecting couple in a calm, light-filled courtyard with their newborn's feet in the foreground",
+        "decorImage": "/images/home/hero-orchid.webp"
+      },
+      "About": {
+        "eyebrow": "About Fertiora",
+        "title": "Guided by Science,",
+        "accent": "Led by Heart.",
+        "text": "For over 25 years, our fertility specialists have combined advanced reproductive science with deeply personal care.",
+        "badges": [
+          {
+            "icon": "care",
+            "label": "25+ Years of Care"
+          },
+          {
+            "icon": "lotus",
+            "label": "Holistic IVF Sanctuary"
+          }
+        ],
+        "button": {
+          "label": "Our Story",
+          "href": "/about"
+        },
+        "image": "/images/about/about-scene.webp",
+        "imageAlt": "Fertiora courtyard, a doctor consulting an expecting couple, and a newborn's feet cradled in hands, with a 25+ years of care seal"
+      },
+      "Treatments": {
+        "eyebrow": "Treatments",
+        "title": "Care that fits",
+        "accent": "your journey"
+      },
+      "Stats": {
+        "items": [
+          {
+            "value": "25+",
+            "label": "Years of care"
+          },
+          {
+            "value": "12,000+",
+            "label": "Babies born"
+          },
+          {
+            "value": "68%",
+            "label": "Success under 35"
+          },
+          {
+            "value": "3",
+            "label": "Clinic locations"
+          }
+        ]
+      },
+      "Process": {
+        "eyebrow": "IVF Process",
+        "title": "Your path,",
+        "accent": "step by step",
+        "image": "/images/home/process-bg.webp",
+        "button": {
+          "label": "See the full process",
+          "href": "/resources/ivf-process"
+        },
+        "limit": 4
+      },
+      "Services": {
+        "eyebrow": "Services",
+        "title": "Support at",
+        "accent": "every step"
+      },
+      "Testimonials": {
+        "eyebrow": "Testimonials",
+        "title": "Families we are",
+        "accent": "proud of",
+        "limit": 3
+      },
+      "Blog": {
+        "eyebrow": "From the Blog",
+        "title": "Insights &",
+        "accent": "guidance",
+        "button": {
+          "label": "All articles",
+          "href": "/blog"
+        },
+        "limit": 3
+      }
+    },
+    "about": {
+      "Metadata": {
+        "title": "About"
+      },
+      "PageBanner": {
+        "image": "/images/about/banner.webp",
+        "eyebrow": "About Fertiora",
+        "title": "Guided by Science,",
+        "accent": "Led by Heart.",
+        "breadcrumbs": [
+          {
+            "label": "About"
+          }
+        ]
+      },
+      "Story": {
+        "title": "25 years of",
+        "accent": "trusted care",
+        "text": "Founded in 1999, Fertiora has grown into a holistic IVF sanctuary with three locations and thousands of families.",
+        "image": "/images/about/about-scene.webp",
+        "imageAlt": "Fertiora courtyard and care team",
+        "stats": [
+          {
+            "value": "25+",
+            "label": "Years"
+          },
+          {
+            "value": "12k+",
+            "label": "Babies"
+          },
+          {
+            "value": "3",
+            "label": "Clinics"
+          }
+        ]
+      },
+      "Values": {
+        "title": "What we",
+        "accent": "stand for",
+        "items": [
+          {
+            "title": "Science",
+            "text": "Evidence-based protocols and an advanced lab.",
+            "icon": "🔬"
+          },
+          {
+            "title": "Heart",
+            "text": "Unhurried, compassionate care.",
+            "icon": "🤍"
+          },
+          {
+            "title": "Honesty",
+            "text": "Clear expectations, transparent costs.",
+            "icon": "🌿"
+          }
+        ]
+      }
+    },
+    "doctors": {
+      "Metadata": {
+        "title": "Our Doctors"
+      },
+      "PageBanner": {
+        "image": "/images/doctors/banner.webp",
+        "eyebrow": "Our Specialists",
+        "title": "Meet the team",
+        "accent": "behind your care",
+        "breadcrumbs": [
+          {
+            "label": "Doctors"
+          }
+        ]
+      }
+    },
+    "locations": {
+      "Metadata": {
+        "title": "Locations"
+      },
+      "PageBanner": {
+        "image": "/images/locations/banner.webp",
+        "eyebrow": "Locations",
+        "title": "Find your",
+        "accent": "nearest sanctuary",
+        "breadcrumbs": [
+          {
+            "label": "Locations"
+          }
+        ]
+      },
+      "flagshipLabel": "Flagship",
+      "button": {
+        "label": "Book here",
+        "href": "/contact"
+      }
+    },
+    "treatment-detail": {
+      "Metadata": {
+        "title": "Treatments"
+      },
+      "bannerImage": "/images/treatments/banner.webp",
+      "eyebrow": "Treatment",
+      "breadcrumb": "Treatments",
+      "button": {
+        "label": "Book Consultation",
+        "href": "/contact"
+      },
+      "steps": {
+        "title": "How it",
+        "accent": "works"
+      },
+      "more": {
+        "title": "Explore",
+        "accent": "more"
+      }
+    },
+    "service-detail": {
+      "Metadata": {
+        "title": "Services"
+      },
+      "bannerImage": "/images/services/banner.webp",
+      "eyebrow": "Service",
+      "breadcrumb": "Services",
+      "button": {
+        "label": "Book Consultation",
+        "href": "/contact"
+      },
+      "steps": {
+        "title": "How it",
+        "accent": "works"
+      },
+      "more": {
+        "title": "Explore",
+        "accent": "more"
+      }
+    },
+    "ivf-process": {
+      "Metadata": {
+        "title": "IVF Process"
+      },
+      "PageBanner": {
+        "image": "/images/resources/banner.webp",
+        "eyebrow": "Resources",
+        "title": "The IVF process,",
+        "accent": "step by step",
+        "breadcrumbs": [
+          {
+            "label": "Resources"
+          },
+          {
+            "label": "IVF Process"
+          }
+        ]
+      },
+      "image": "/images/resources/process.webp",
+      "imageAlt": "A couple walking together"
+    },
+    "success-rates": {
+      "Metadata": {
+        "title": "Success Rates"
+      },
+      "PageBanner": {
+        "image": "/images/resources/banner.webp",
+        "eyebrow": "Resources",
+        "title": "Our",
+        "accent": "success rates",
+        "text": "Live birth rate per transfer, by age.",
+        "breadcrumbs": [
+          {
+            "label": "Resources"
+          },
+          {
+            "label": "Success Rates"
+          }
+        ]
+      },
+      "image": "/images/resources/success.webp",
+      "imageAlt": "Mother holding her newborn",
+      "disclaimer": "Illustrative figures for demonstration. Individual outcomes depend on age, diagnosis and many other factors. Your specialist will discuss your personal chances."
+    },
+    "faqs": {
+      "Metadata": {
+        "title": "FAQs"
+      },
+      "PageBanner": {
+        "image": "/images/resources/banner.webp",
+        "eyebrow": "Resources",
+        "title": "Frequently asked",
+        "accent": "questions",
+        "breadcrumbs": [
+          {
+            "label": "Resources"
+          },
+          {
+            "label": "FAQs"
+          }
+        ]
+      },
+      "image": "/images/resources/faq.webp",
+      "imageAlt": "Friendly nurse welcoming a patient"
+    },
+    "testimonials": {
+      "Metadata": {
+        "title": "Testimonials"
+      },
+      "PageBanner": {
+        "image": "/images/resources/banner.webp",
+        "eyebrow": "Resources",
+        "title": "Stories from",
+        "accent": "our families",
+        "breadcrumbs": [
+          {
+            "label": "Resources"
+          },
+          {
+            "label": "Testimonials"
+          }
+        ]
+      }
+    },
+    "contact": {
+      "Metadata": {
+        "title": "Contact Us"
+      },
+      "PageBanner": {
+        "image": "/images/contact/banner.webp",
+        "eyebrow": "Contact Us",
+        "title": "Let's start a",
+        "accent": "conversation",
+        "breadcrumbs": [
+          {
+            "label": "Contact Us"
+          }
+        ]
+      },
+      "image": "/images/contact/contact.webp",
+      "imageAlt": "Fertiora reception",
+      "email": "care@fertiora.com",
+      "Form": {
+        "labels": {
+          "name": "Full name",
+          "email": "Email",
+          "phone": "Phone",
+          "interest": "Interested in",
+          "message": "Message"
+        },
+        "interests": [
+          "Consultation",
+          "IVF",
+          "IUI",
+          "ICSI",
+          "Egg Freezing",
+          "Embryo Freezing",
+          "Donor Programs"
+        ],
+        "submit": "Request Appointment",
+        "success": {
+          "icon": "🌸",
+          "title": "Thank you",
+          "text": "Our care team will contact you within one business day."
+        }
+      }
+    },
+    "blog": {
+      "Metadata": {
+        "title": "Blog"
+      },
+      "PageBanner": {
+        "image": "/images/blog/banner.webp",
+        "eyebrow": "Blog",
+        "title": "Insights &",
+        "accent": "guidance",
+        "breadcrumbs": [
+          {
+            "label": "Blog"
+          }
+        ]
+      }
+    },
+    "blog-detail": {
+      "backLink": {
+        "label": "← Back to blog",
+        "href": "/blog"
+      },
+      "author": "By the Fertiora Care Team",
+      "relatedTitle": "Related articles"
+    }
+  }
+}

@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #faf6f0;
+  --color-sand: #f1e8dc;
+  --color-travertine: #e8dccb;
+  --color-gold: #b99a65;
+  --color-rose: #c98b84;
+  --color-rose-deep: #b06f69;
+  --color-rose-soft: #f4e3df;
+  --color-plum: #231a22;
+  --color-ink: #3d3239;
+  --color-sage: #6f8a62;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: var(--color-plum);
+  letter-spacing: -0.01em;
+}
+
+/* arch shapes used across the design */
+.arch { border-radius: 9999px 9999px 1.5rem 1.5rem; }
+.arch-full { border-radius: 9999px; }
+
+.glass-frame {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 50px -20px rgba(120, 90, 70, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* reeded glass texture */
+.reeded {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0 2px,
+    rgba(214, 196, 170, 0.25) 2px 5px
+  );
+}
+
+.travertine {
+  background:
+    repeating-linear-gradient(0deg, rgba(190, 165, 130, 0.07) 0 1px, transparent 1px 38px),
+    linear-gradient(135deg, #fbf7f0 0%, #efe4d3 100%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float { animation: float 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============ Motion system ============
+   data-reveal="up|left|right|zoom|arch"  scroll-in (AOS style), delay via --d
+   data-count                             number counts up when visible
+   .rise                                  hero/banner entrance on load            */
+@media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    [data-reveal]:not([data-shown]) { opacity: 0; }
+    .grow-bar:not([data-shown]) { scale: 0 1; }
+  }
+  [data-reveal][data-shown] {
+    animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+  }
+  [data-reveal="left"][data-shown] { animation-name: reveal-left; }
+  [data-reveal="right"][data-shown] { animation-name: reveal-right; }
+  [data-reveal="zoom"][data-shown] { animation-name: reveal-zoom; }
+  [data-reveal="arch"][data-shown] { animation-name: reveal-arch; animation-duration: 1.1s; }
+
+  .grow-bar { transform-origin: left; transition: scale 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .grow-bar[data-shown] { scale: 1 1; }
+
+  .rise { animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+  .fade-in { animation: fade-in 1.2s ease var(--d, 0ms) both; }
+  .kenburns { animation: kenburns 18s ease-in-out infinite alternate; }
+  .sway { animation: sway 8s ease-in-out infinite; transform-origin: bottom left; }
+  .twinkle { animation: twinkle 4s ease-in-out var(--d, 0ms) infinite; }
+  .drift { animation: drift 12s ease-in-out infinite alternate; }
+
+  /* hover micro-interactions */
+  .lift { transition: translate 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease; }
+  .lift:hover { translate: 0 -6px; box-shadow: 0 24px 40px -24px rgb(120 70 60 / 0.45); }
+  .shine { position: relative; overflow: hidden; }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    translate: -110% 0;
+    pointer-events: none;
+  }
+  .shine:hover::after { translate: 110% 0; transition: translate 0.8s ease; }
+
+  details[open] > :not(summary) { animation: reveal-up 0.4s ease both; }
+}
+
+/* scroll progress line under the header (browsers with scroll timelines) */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress { display: none; }
+}
+
+@keyframes reveal-up { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-left { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-right { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-zoom { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes reveal-arch { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes sway { 0%, 100% { rotate: 0deg; } 50% { rotate: 2deg; } }
+@keyframes twinkle { 0%, 100% { opacity: 0.15; scale: 0.7; } 50% { opacity: 1; scale: 1.15; } }
+@keyframes drift { from { translate: 0 0; } to { translate: 30px -24px; } }
+@keyframes progress { from { scale: 0 1; } to { scale: 1 1; } }
