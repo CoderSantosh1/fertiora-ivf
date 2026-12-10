@@ -32,7 +32,7 @@ export default async function Page({ params }: PageProps<"/services/[slug]">) {
       <PageHero variant="full" image={page.bannerImage} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
 
       {/* arch photo beside a numbered list */}
-      <section className="bg-[#faf7f1] py-14 sm:py-24">
+      <section className="bg-[#f6fbfa] py-14 sm:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div data-reveal="arch" className="relative mx-auto aspect-[4/5] w-full max-w-lg overflow-hidden rounded-t-full">
             <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 40vw, 90vw" className="kenburns object-cover" />
@@ -57,7 +57,7 @@ export default async function Page({ params }: PageProps<"/services/[slug]">) {
       </section>
 
       <ImageBand image={item.image} title={page.ideal.title} accent={page.ideal.accent} button={page.button} />
-      <section className="bg-[#faf7f1] py-8">
+      <section className="bg-[#f6fbfa] py-8">
         <Container>
           <ul className="flex flex-wrap justify-center gap-3">
             {item.idealFor.map((x) => (

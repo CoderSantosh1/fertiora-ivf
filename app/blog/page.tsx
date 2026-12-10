@@ -12,7 +12,7 @@ export default function Blog() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1] py-14 sm:py-20">
+      <section className="bg-[#f6fbfa] py-14 sm:py-20">
         <Container>
           <div data-reveal="zoom">
             <PhotoTile href={`/blog/${first.slug}`} image={first.image} alt={first.title} sizes="(min-width: 1280px) 1200px, 100vw" className="min-h-[24rem] sm:min-h-[30rem]">

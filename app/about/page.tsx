@@ -15,7 +15,7 @@ export default function About() {
     <>
       <PageHero {...page.PageBanner} />
 
-      <section className="relative overflow-hidden bg-[#faf7f1]">
+      <section className="relative overflow-hidden bg-[#f6fbfa]">
         <div data-reveal="left" className="relative aspect-[1070/1125] w-full lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[52%]">
           <Image src={Story.image} alt={Story.imageAlt} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-right" />
         </div>

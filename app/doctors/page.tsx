@@ -12,7 +12,7 @@ export default function Doctors() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1]">
+      <section className="bg-[#f6fbfa]">
         {shared.doctors.map((d, i) => (
           <article key={d.name} className={`py-10 sm:py-16 ${i % 2 ? "bg-sand/50" : ""}`}>
             <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-16">

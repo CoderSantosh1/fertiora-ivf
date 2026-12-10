@@ -12,7 +12,7 @@ export default function FAQs() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1] py-14 sm:py-24">
+      <section className="bg-[#f6fbfa] py-14 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
           <div data-reveal="arch" className="relative mx-auto hidden aspect-[4/5] w-full max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl shadow-xl shadow-rose/10 sm:block lg:sticky lg:top-28">
             <Image src={page.image} alt={page.imageAlt} fill sizes="(min-width: 1024px) 35vw, 90vw" className="object-cover" />

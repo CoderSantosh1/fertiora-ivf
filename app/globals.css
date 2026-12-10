@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #faf6f0;
-  --color-sand: #f1e8dc;
-  --color-travertine: #e8dccb;
-  --color-gold: #b99a65;
-  --color-rose: #c98b84;
-  --color-rose-deep: #b06f69;
-  --color-rose-soft: #f4e3df;
-  --color-plum: #231a22;
-  --color-ink: #3d3239;
+  --color-cream: #f6fbfa;
+  --color-sand: #e2f1ee;
+  --color-travertine: #d4eae6;
+  --color-gold: #e89478;
+  --color-rose: #1f8a84;
+  --color-rose-deep: #146a66;
+  --color-rose-soft: #daf0ec;
+  --color-plum: #0f2e38;
+  --color-ink: #34505a;
   --color-sage: #6f8a62;
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
@@ -38,7 +38,7 @@ h1, h2, h3, h4 {
 .glass-frame {
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 20px 50px -20px rgba(120, 90, 70, 0.35);
+  box-shadow: 0 20px 50px -20px rgba(25, 90, 90, 0.3);
   backdrop-filter: blur(6px);
 }
 
@@ -47,14 +47,14 @@ h1, h2, h3, h4 {
   background-image: repeating-linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.55) 0 2px,
-    rgba(214, 196, 170, 0.25) 2px 5px
+    rgba(150, 200, 195, 0.25) 2px 5px
   );
 }
 
 .travertine {
   background:
-    repeating-linear-gradient(0deg, rgba(190, 165, 130, 0.07) 0 1px, transparent 1px 38px),
-    linear-gradient(135deg, #fbf7f0 0%, #efe4d3 100%);
+    repeating-linear-gradient(0deg, rgba(31, 138, 132, 0.07) 0 1px, transparent 1px 38px),
+    linear-gradient(135deg, #fbfefd 0%, #e3f2ef 100%);
 }
 
 @keyframes float {
@@ -88,7 +88,7 @@ h1, h2, h3, h4 {
 
   /* hover micro-interactions */
   .lift { transition: translate 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease; }
-  .lift:hover { translate: 0 -6px; box-shadow: 0 24px 40px -24px rgb(120 70 60 / 0.45); }
+  .lift:hover { translate: 0 -6px; box-shadow: 0 24px 40px -24px rgb(20 90 90 / 0.4); }
   .shine { position: relative; overflow: hidden; }
   .shine::after {
     content: "";

@@ -13,7 +13,7 @@ export default function Contact() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1] py-14 sm:py-24">
+      <section className="bg-[#f6fbfa] py-14 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-stretch">
           <div data-reveal="left"><ContactForm {...page.Form} /></div>
           <aside data-reveal="right" className="relative min-h-80 overflow-hidden rounded-t-full rounded-b-3xl">

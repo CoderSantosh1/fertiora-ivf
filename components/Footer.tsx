@@ -19,7 +19,7 @@ export default function Footer({ logoText, description, phone, phoneHref, email,
   ];
 
   return (
-    <footer className="border-t border-rose/60 bg-[#faf7f1] text-ink/85">
+    <footer className="border-t border-rose/60 bg-[#f6fbfa] text-ink/85">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 py-14 sm:py-16 lg:grid-cols-[1.9fr_1fr] lg:gap-20">
           <div>

@@ -133,7 +133,7 @@ export type BookingFormData = {
 export type PagesData = {
   "book-consultation": Picture & { Metadata: { title: string }; eyebrow: string; title: string; accent: string; steps: string[]; Form: BookingFormData };
   home: {
-    Hero: Picture & { titleLines: string[]; accent: string; text: string; primary: Link; secondary: Link; decorImage: string };
+    Hero: { button: Link; previous: string; next: string; play: string; pause: string; slides: { image: string; title: string; alt: string }[] };
     About: Heading & Picture & { text: string; badges: { icon: string; label: string }[]; button: Link };
     Treatments: Heading;
     Stats: { items: Stat[] };

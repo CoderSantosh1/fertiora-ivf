@@ -1,14 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import HomeHero from "@/components/HomeHero";
 import Stories from "@/components/Stories";
 import CountUp from "@/components/CountUp";
 import { Button, Container, CTA, Eyebrow, PhotoCard, SectionHeading } from "@/components/ui";
 import { common, pages, shared } from "@/data";
-
-const sparkles = [
-  ["46%", "62%", 8, "0ms"], ["62%", "18%", 5, "900ms"], ["88%", "24%", 10, "1600ms"],
-  ["94%", "58%", 6, "2400ms"], ["72%", "80%", 7, "500ms"], ["28%", "14%", 5, "2000ms"],
-] as const;
 
 export default function Home() {
   const { Hero, About, Treatments, Stats, Process, Services, Testimonials, Blog } = pages.home;
@@ -17,52 +13,10 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-[#f6eee1] bg-[linear-gradient(0deg,rgba(190,165,130,0.07)_0_1px,transparent_1px)] bg-[length:100%_40px]">
-        {/* soft light on the left wall */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,255,255,0.75),transparent_60%)]" aria-hidden />
-        {/* floating gold light */}
-        {sparkles.map(([left, top, size, delay]) => (
-          <span key={`${left}-${top}`} aria-hidden className="twinkle pointer-events-none absolute z-20 rounded-full bg-gold/70 blur-[1px]" style={{ left, top, width: size, height: size, "--d": delay } as React.CSSProperties} />
-        ))}
-        {/* orchid + travertine bench, bottom-left */}
-        <div
-          className="pointer-events-none absolute bottom-0 left-0 hidden h-[34%] w-[34%] max-w-[26rem] lg:block"
-          style={{ WebkitMaskImage: "linear-gradient(to right,#000 55%,transparent),linear-gradient(to top,#000 60%,transparent)", WebkitMaskComposite: "source-in", maskImage: "linear-gradient(to right,#000 55%,transparent),linear-gradient(to top,#000 60%,transparent)", maskComposite: "intersect" }}
-          aria-hidden
-        >
-          <Image src={Hero.decorImage} alt="" fill sizes="26rem" className="sway object-cover object-bottom-left" />
-        </div>
-
-        <Container className="relative z-10 flex items-center py-12 sm:py-16 lg:min-h-[calc(100vw*0.56)] lg:max-h-[52rem] lg:min-h-[40rem] lg:py-20">
-          <div className="lg:w-[42%]">
-            <h1 className="text-6xl font-bold leading-[1.02] sm:text-7xl lg:text-7xl xl:text-8xl">
-              {Hero.titleLines.map((line, i) => (
-                <span key={line} style={{ "--d": `${i * 160}ms` } as React.CSSProperties} className="rise block">{line}</span>
-              ))}
-              <span style={{ "--d": "360ms" } as React.CSSProperties} className="rise block text-rose">{Hero.accent}</span>
-            </h1>
-            <p style={{ "--d": "560ms" } as React.CSSProperties} className="rise mt-7 max-w-md text-base leading-relaxed text-ink/80 sm:text-lg">
-              {Hero.text}
-            </p>
-            <div style={{ "--d": "720ms" } as React.CSSProperties} className="rise mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href={Hero.primary.href}>{Hero.primary.label}</Button>
-              <Button href={Hero.secondary.href} variant="outline">{Hero.secondary.label}</Button>
-            </div>
-          </div>
-        </Container>
-
-        {/* scene: reeded glass, courtyard, couple and newborn */}
-        <div
-          className="fade-in relative aspect-[1300/1125] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[66%]"
-          style={{ WebkitMaskImage: "linear-gradient(to right,transparent,#000 14%)", maskImage: "linear-gradient(to right,transparent,#000 14%)" }}
-        >
-          <Image src={Hero.image} alt={Hero.imageAlt} fill priority sizes="(min-width: 1024px) 66vw, 100vw" className="kenburns object-cover object-left" />
-        </div>
-      </section>
+      <HomeHero {...Hero} />
 
       {/* ABOUT */}
-      <section className="relative overflow-hidden bg-[#faf7f1]">
+      <section className="relative overflow-hidden bg-[#f6fbfa]">
         <div
           data-reveal="left"
           className="relative aspect-[1070/1125] w-full lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[54%]"
@@ -123,7 +77,7 @@ export default function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="overflow-hidden bg-[#faf7f1] py-16 sm:py-24">
+      <section className="overflow-hidden bg-[#f6fbfa] py-16 sm:py-24">
         <Container>
           <SectionHeading center {...Process} />
           <div className="relative mt-12">
@@ -134,7 +88,7 @@ export default function Home() {
             <ol className="relative grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {Process.steps.map((s, i) => (
                 <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className={`text-center ${i % 2 ? "lg:mt-12" : ""}`}>
-                  <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#faf7f1] p-1.5">
+                  <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#f6fbfa] p-1.5">
                     <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-xl">
                       <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
                     </div>
@@ -152,8 +106,8 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="relative overflow-hidden bg-[#faf7f1] lg:grid lg:grid-cols-[47.5%_1fr]">
-        <div className="bg-[#f4efe5] px-5 py-10 sm:px-10 sm:py-16 lg:flex lg:items-center lg:justify-center">
+      <section className="relative overflow-hidden bg-[#f6fbfa] lg:grid lg:grid-cols-[47.5%_1fr]">
+        <div className="bg-[#ecf6f4] px-5 py-10 sm:px-10 sm:py-16 lg:flex lg:items-center lg:justify-center">
           <div data-reveal="arch" className="relative mx-auto aspect-[774/916] w-full max-w-xl overflow-hidden rounded-t-full">
             <Image src={Services.image} alt={Services.imageAlt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="kenburns object-cover" />
           </div>
@@ -207,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* BLOG */}
-      <section className="bg-[#faf7f1] pt-14 sm:pt-24">
+      <section className="bg-[#f6fbfa] pt-14 sm:pt-24">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow={Blog.eyebrow} title={Blog.title} accent={Blog.accent} />

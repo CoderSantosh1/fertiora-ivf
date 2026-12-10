@@ -224,8 +224,8 @@
         "title": "Contact",
         "address": "240 Bellevue Arch, Suite 100"
       },
-      "image": "/images/banners/footer.webp",
-      "imageAlt": "Sunlit arched corridor at our clinic"
+      "image": "/images/services/donor-programs.webp",
+      "imageAlt": "Adult hands gently holding a newborn's hand"
     },
     "CtaBanner": {
       "image": "/images/home/cta-bg.webp",
@@ -247,7 +247,7 @@
         "label": "Back home",
         "href": "/"
       },
-      "image": "/images/home/process-bg.webp"
+      "image": "/images/testimonials/t6.webp"
     },
     "Labels": {
       "breadcrumbHome": "Home",
@@ -312,7 +312,7 @@
           "Age-related fertility decline"
         ],
         "shortTitle": "IVF",
-        "image": "/images/treatments/ivf.webp"
+        "image": "/images/banners/about.webp"
       },
       {
         "slug": "iui",
@@ -351,7 +351,7 @@
           "Ovulation concerns"
         ],
         "shortTitle": "IUI",
-        "image": "/images/treatments/iui.webp"
+        "image": "/images/blog/what-to-expect-first-ivf-cycle.webp"
       },
       {
         "slug": "icsi",
@@ -429,7 +429,7 @@
           "No current partner"
         ],
         "shortTitle": "Egg Freezing",
-        "image": "/images/treatments/egg-freezing.webp"
+        "image": "/images/services/testing.webp"
       },
       {
         "slug": "embryo-freezing",
@@ -468,7 +468,7 @@
           "Future siblings"
         ],
         "shortTitle": "Embryo Freezing",
-        "image": "/images/treatments/embryo-freezing.webp"
+        "image": "/images/treatments/embryo-freezing-lab.webp"
       }
     ],
     "services": [
@@ -647,7 +647,7 @@
         "phone": "+1 (555) 010-2400",
         "hours": "Mon–Fri 7am – 6pm, Sat 8am – 1pm",
         "flagship": true,
-        "image": "/images/locations/location-1.webp"
+        "image": "/images/banners/doctors.webp"
       },
       {
         "city": "Garden Court",
@@ -655,7 +655,7 @@
         "phone": "+1 (555) 010-2410",
         "hours": "Mon–Fri, 9am – 5pm",
         "flagship": false,
-        "image": "/images/locations/location-2.webp"
+        "image": "/images/banners/services.webp"
       },
       {
         "city": "Riverside Clinic",
@@ -663,7 +663,7 @@
         "phone": "+1 (555) 010-2420",
         "hours": "Mon–Sat, 8am – 4pm",
         "flagship": false,
-        "image": "/images/locations/location-3.webp"
+        "image": "/images/treatments/banner.webp"
       }
     ],
     "testimonials": [
@@ -902,23 +902,36 @@
   "pages": {
     "home": {
       "Hero": {
-        "titleLines": [
-          "Creating",
-          "Family"
+        "previous": "Previous photo",
+        "next": "Next photo",
+        "play": "Play",
+        "pause": "Pause",
+        "slides": [
+          {
+            "image": "/images/banners/about.webp",
+            "title": "Creating Family Dreams",
+            "alt": "A smiling couple at home, resting their hands on the baby bump"
+          },
+          {
+            "image": "/images/banners/resources.webp",
+            "title": "Hope, held together",
+            "alt": "An expecting couple sitting close on the floor"
+          },
+          {
+            "image": "/images/banners/doctors.webp",
+            "title": "Doctors who listen",
+            "alt": "A doctor in consultation with a patient"
+          },
+          {
+            "image": "/images/banners/blog.webp",
+            "title": "Little steps, big joy",
+            "alt": "A family sitting behind a pair of baby shoes"
+          }
         ],
-        "accent": "Dreams",
-        "text": "A holistic IVF sanctuary where advanced reproductive science meets deeply personal care.",
-        "primary": {
+        "button": {
           "label": "Book Consultation",
           "href": "/book-consultation"
-        },
-        "secondary": {
-          "label": "Explore the IVF Process",
-          "href": "/resources/ivf-process"
-        },
-        "image": "/images/home/hero-bg.webp",
-        "imageAlt": "Expecting couple in a calm, light-filled courtyard with their newborn's feet in the foreground",
-        "decorImage": "/images/home/hero-orchid.webp"
+        }
       },
       "About": {
         "eyebrow": "About Fertiora",
@@ -939,8 +952,8 @@
           "label": "Our Story",
           "href": "/about"
         },
-        "image": "/images/about/about-scene.webp",
-        "imageAlt": "Fertiora courtyard, a doctor consulting an expecting couple, and a newborn's feet cradled in hands, with a 25+ years of care seal"
+        "image": "/images/about/about-family.webp",
+        "imageAlt": "An expecting couple, a doctor consulting a couple, and a newborn's feet cradled in hands, with a 25+ years of care seal"
       },
       "Treatments": {
         "eyebrow": "Treatments",
@@ -979,22 +992,22 @@
           {
             "title": "Initial Consultation",
             "text": "Comprehensive discussion and a tailored fertility roadmap.",
-            "image": "/images/services/consultation.webp"
+            "image": "/images/blog/what-to-expect-first-ivf-cycle.webp"
           },
           {
             "title": "Testing & Planning",
             "text": "Personalised diagnostic mapping and health analysis.",
-            "image": "/images/treatments/icsi.webp"
+            "image": "/images/services/testing.webp"
           },
           {
             "title": "Ovarian Stimulation",
             "text": "Monitored cycle optimisation with gentle care.",
-            "image": "/images/services/assessment.webp"
+            "image": "/images/treatments/ovarian-injection.webp"
           },
           {
             "title": "Retrieval & Fertilisation",
             "text": "Precise, expert laboratory procedures to create your family.",
-            "image": "/images/testimonials/t6.webp"
+            "image": "/images/treatments/icsi.webp"
           }
         ]
       },
@@ -1076,8 +1089,8 @@
         "title": "25 years of",
         "accent": "trusted care",
         "text": "Founded in 1999. Three clinics. Thousands of families.",
-        "image": "/images/about/about-scene.webp",
-        "imageAlt": "Fertiora courtyard and care team",
+        "image": "/images/about/about-family.webp",
+        "imageAlt": "An expecting couple, a doctor consulting a couple, and a newborn's feet cradled in hands, with a 25+ years of care seal",
         "stats": [
           {
             "value": "25+",
@@ -1136,7 +1149,7 @@
         "variant": "center"
       },
       "Band": {
-        "image": "/images/banners/locations.webp",
+        "image": "/images/treatments/banner.webp",
         "title": "Talk to a",
         "accent": "specialist",
         "button": {
@@ -1198,7 +1211,7 @@
         "title": "IVF Process"
       },
       "PageBanner": {
-        "image": "/images/home/services.webp",
+        "image": "/images/blog/understanding-male-fertility.webp",
         "eyebrow": "Resources",
         "title": "The IVF process,",
         "accent": "step by step",
@@ -1215,7 +1228,7 @@
       "image": "/images/resources/process.webp",
       "imageAlt": "A couple walking together",
       "Band": {
-        "image": "/images/resources/process.webp",
+        "image": "/images/banners/blog.webp",
         "title": "Start your",
         "accent": "first step",
         "button": {
@@ -1298,7 +1311,7 @@
         "title": "Contact Us"
       },
       "PageBanner": {
-        "image": "/images/banners/contact.webp",
+        "image": "/images/banners/services.webp",
         "eyebrow": "Contact Us",
         "title": "Let's start a",
         "accent": "conversation",
@@ -1409,7 +1422,7 @@
           ]
         }
       ],
-      "bannerImage": "/images/banners/locations.webp"
+      "bannerImage": "/images/banners/blog.webp"
     },
     "book-consultation": {
       "Metadata": {

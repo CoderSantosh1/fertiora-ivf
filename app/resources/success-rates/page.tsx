@@ -12,13 +12,13 @@ export default function SuccessRates() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1] py-14 sm:py-24">
+      <section className="bg-[#f6fbfa] py-14 sm:py-24">
         <Container>
           <ul className="flex flex-wrap justify-center gap-6 sm:gap-8">
             {shared.successRates.map((r, i) => (
               <li key={r.age} data-reveal="zoom" style={{ "--d": `${i * 130}ms` } as React.CSSProperties} className="w-36 text-center sm:w-48">
                 <div className="lift grid aspect-square place-items-center rounded-full p-3 shadow-lg shadow-rose/10" style={{ background: `conic-gradient(var(--color-rose) ${r.rate}%, var(--color-rose-soft) 0)` }}>
-                  <div className="grid h-full w-full place-items-center rounded-full bg-[#faf7f1]">
+                  <div className="grid h-full w-full place-items-center rounded-full bg-[#f6fbfa]">
                     <span className="font-serif text-3xl font-bold text-plum sm:text-5xl">{r.rate}%</span>
                   </div>
                 </div>

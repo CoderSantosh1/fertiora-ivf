@@ -64,7 +64,7 @@ export function ImageBand({ image, title, accent, button }: BandData) {
 export function ArchStep({ image, title, text, index }: { image: string; title: string; text?: string; index: number }) {
   return (
     <li data-reveal style={{ "--d": `${(index % 4) * 130}ms` } as React.CSSProperties} className="text-center">
-      <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#faf7f1] p-1.5">
+      <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#f6fbfa] p-1.5">
         <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-xl">
           <Image src={image} alt={title} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
         </div>
@@ -114,12 +114,12 @@ export function PhotoCard({ href, src, title, sub, ratio = "aspect-[4/5]", index
 export function CTA() {
   const cta = common.CtaBanner;
   return (
-    <section className="bg-[#faf7f1] py-12 sm:py-20">
+    <section className="bg-[#f6fbfa] py-12 sm:py-20">
       <Container>
-        <div data-reveal="zoom" className="relative isolate overflow-hidden rounded-3xl bg-[#fbf6ef] px-6 py-14 shadow-lg shadow-rose/10 ring-1 ring-rose/10 sm:px-12 sm:py-20">
+        <div data-reveal="zoom" className="relative isolate overflow-hidden rounded-3xl bg-[#f2f9f8] px-6 py-14 shadow-lg shadow-rose/10 ring-1 ring-rose/10 sm:px-12 sm:py-20">
           <Image src={cta.image} alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="kenburns -z-20 object-cover object-right" />
           {/* cream fade keeps the dark headline readable over the orchid */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#fbf6ef] via-[#fbf6ef]/85 to-[#fbf6ef]/50 sm:via-[#fbf6ef]/70 sm:to-transparent" aria-hidden />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f2f9f8] via-[#f2f9f8]/85 to-[#f2f9f8]/50 sm:via-[#f2f9f8]/70 sm:to-transparent" aria-hidden />
           <h2 className="max-w-xl text-3xl font-bold sm:text-4xl lg:text-5xl">
             {cta.title} <span className="text-rose">{cta.accent}</span>
           </h2>
