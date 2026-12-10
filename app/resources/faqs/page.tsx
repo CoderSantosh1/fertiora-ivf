@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, CTA, PageHero } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { Container, CTA } from "@/components/ui";
 import { pages, shared } from "@/data";
 
 const page = pages.faqs;

@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Container, CTA, ImageBand, PageHero, PhotoCard, SectionHeading } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { Container, CTA, ImageBand, PhotoCard, SectionHeading } from "@/components/ui";
 import { pages, shared } from "@/data";
 
 const page = pages["service-detail"];
 const { services } = shared;
+
+// every slug is prerendered below, so reading params outside <Suspense> is fine
+export const instant = false;
 
 export function generateStaticParams() {
   return services.map((t) => ({ slug: t.slug }));
@@ -25,44 +29,41 @@ export default async function Page({ params }: PageProps<"/services/[slug]">) {
 
   return (
     <>
-      <PageHero image={page.bannerImage} arch={item.image} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
+      <PageHero variant="full" image={page.bannerImage} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
 
-      {/* what is included, as arch photo cards */}
-      <section className="bg-[#faf7f1] py-14 sm:py-20">
-        <Container>
-          <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {item.highlights.map((h, i) => (
-              <li key={h} data-reveal="zoom" style={{ "--d": `${i * 110}ms` } as React.CSSProperties} className="glass-frame grid min-h-36 place-items-center rounded-t-full rounded-b-2xl px-4 pb-6 pt-10 text-center font-serif text-base font-semibold text-plum shadow-lg shadow-rose/10 sm:text-lg">
-                {h}
-              </li>
-            ))}
-          </ul>
+      {/* arch photo beside a numbered list */}
+      <section className="bg-[#faf7f1] py-14 sm:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal="arch" className="relative mx-auto aspect-[4/5] w-full max-w-lg overflow-hidden rounded-t-full">
+            <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 40vw, 90vw" className="kenburns object-cover" />
+          </div>
+          <div>
+            <SectionHeading {...page.steps} />
+            <ol className="mt-8">
+              {item.steps.map((s, i) => (
+                <li key={s.title} data-reveal="right" style={{ "--d": `${i * 140}ms` } as React.CSSProperties} className="flex items-center gap-6 border-t border-gold/40 py-5">
+                  <span className="font-serif text-3xl font-bold text-rose">0{i + 1}</span>
+                  <h3 className="text-2xl font-bold">{s.title}</h3>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {item.highlights.map((h) => (
+                <li key={h} data-reveal="zoom" className="rounded-full bg-rose-soft px-4 py-2 text-sm font-medium text-plum">{h}</li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
       <ImageBand image={item.image} title={page.ideal.title} accent={page.ideal.accent} button={page.button} />
-      <section className="bg-sand/60 py-8">
+      <section className="bg-[#faf7f1] py-8">
         <Container>
           <ul className="flex flex-wrap justify-center gap-3">
             {item.idealFor.map((x) => (
               <li key={x} data-reveal className="rounded-full border border-rose/40 bg-white px-5 py-2.5 text-sm font-medium text-plum">{x}</li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      <section className="bg-[#faf7f1] py-14 sm:py-20">
-        <Container>
-          <SectionHeading center {...page.steps} />
-          <ol className="relative mt-10 flex flex-col gap-8 sm:flex-row sm:justify-between">
-            <span aria-hidden className="absolute inset-x-[10%] top-8 hidden h-px bg-gold/50 sm:block" />
-            {item.steps.map((s, i) => (
-              <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className="relative flex-1 text-center">
-                <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold/60 bg-[#faf7f1] font-serif text-xl text-rose">0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-bold">{s.title}</h3>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
 

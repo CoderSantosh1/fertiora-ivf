@@ -19,6 +19,16 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  // any navigation (link, logo, back button) closes every menu
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileSection(null);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -34,7 +44,18 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenMenu(null);
+      setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const close = () => {
+    setOpenMenu(null);
     setMobileOpen(false);
     setMobileSection(null);
   };
@@ -52,29 +73,43 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
     >
       <div className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-rose to-gold" aria-hidden />
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Logo text={logoText} homeLabel={labels.logoHome} />
+        <div onClick={close}>
+          <Logo text={logoText} homeLabel={labels.logoHome} />
+        </div>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={labels.mainNav}>
           {navigation.map((item) =>
             item.children ? (
-              <div key={item.label} className="group relative">
+              <div
+                key={item.label}
+                className="relative"
+                onPointerEnter={(e) => e.pointerType === "mouse" && setOpenMenu(item.label)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setOpenMenu(null)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpenMenu(null)}
+              >
                 <button
-                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 xl:px-4 py-2 text-sm font-medium transition hover:text-rose-deep focus-visible:text-rose-deep ${
+                  type="button"
+                  onClick={(e) => {
+                    // a mouse already opened it by hovering; touch and keyboard toggle
+                    const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+                    setOpenMenu((open) => (!mouse && open === item.label ? null : item.label));
+                  }}
+                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 xl:px-4 py-2 text-sm font-medium transition hover:text-rose-deep focus-visible:text-rose-deep ${
                     isActive(item) ? "text-rose-deep" : "text-ink"
                   }`}
                   aria-haspopup="true"
+                  aria-expanded={openMenu === item.label}
                 >
                   {item.label}
-                  <svg viewBox="0 0 20 20" className="h-4 w-4 transition group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="m5 8 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <Chevron open={openMenu === item.label} />
                 </button>
-                <div className="invisible absolute left-0 top-full w-56 translate-y-2 pt-2 opacity-0 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className={`absolute left-0 top-full w-56 pt-2 transition-all ${openMenu === item.label ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"}`}>
                   <ul className="rounded-2xl border border-rose-soft bg-white p-2 shadow-xl shadow-rose/10">
                     {item.children.map((c) => (
                       <li key={c.href}>
                         <Link
                           href={c.href}
+                          onClick={close}
                           className={`block rounded-xl px-4 py-2.5 text-sm transition hover:bg-rose-soft hover:text-rose-deep ${
                             pathname === c.href ? "bg-rose-soft text-rose-deep" : ""
                           }`}
@@ -90,7 +125,8 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
               <Link
                 key={item.label}
                 href={item.href!}
-                className={`whitespace-nowrap rounded-full px-3 xl:px-4 py-2 text-sm font-medium transition hover:text-rose-deep ${
+                onClick={close}
+                className={`whitespace-nowrap rounded-full px-2 xl:px-4 py-2 text-sm font-medium transition hover:text-rose-deep ${
                   isActive(item) ? "text-rose-deep" : "text-ink"
                 }`}
               >
@@ -98,7 +134,7 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
               </Link>
             ),
           )}
-          <Link href={cta.href} className="ml-3 whitespace-nowrap rounded-full shine bg-rose px-5 xl:px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose/30 transition hover:bg-rose-deep">
+          <Link href={cta.href} className="ml-1 xl:ml-3 whitespace-nowrap rounded-full shine bg-rose px-4 xl:px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose/30 transition hover:bg-rose-deep">
             {cta.label}
           </Link>
         </nav>

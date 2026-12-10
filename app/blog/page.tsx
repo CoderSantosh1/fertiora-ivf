@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, CTA, PageHero, PhotoTile } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { Container, CTA, PhotoTile } from "@/components/ui";
 import { pages, shared } from "@/data";
 
 const page = pages.blog;

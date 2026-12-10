@@ -19,10 +19,6 @@
             {
               "label": "Doctors",
               "href": "/doctors"
-            },
-            {
-              "label": "Locations",
-              "href": "/locations"
             }
           ]
         },
@@ -96,6 +92,10 @@
         {
           "label": "Blog",
           "href": "/blog"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contact"
         }
       ],
       "cta": {
@@ -112,8 +112,8 @@
     "Footer": {
       "logoText": "Fertiora Fertility",
       "description": "A compassionate sanctuary dedicated to nurturing hope and guiding your journey to parenthood with advanced science and gentle, personalised care.",
-      "phone": "1-800-FERTIORA",
-      "phoneHref": "tel:+18003378467",
+      "phone": "+1-0000000000",
+      "phoneHref": "tel:+1-0000000000",
       "email": "info@xyz.com",
       "socials": [
         {
@@ -142,11 +142,11 @@
           "title": "Clinic",
           "links": [
             {
-              "label": "About Our Story",
+              "label": "About Us",
               "href": "/about"
             },
             {
-              "label": "Fertility Specialists",
+              "label": "Specialists",
               "href": "/doctors"
             },
             {
@@ -197,25 +197,6 @@
           ]
         }
       ],
-      "visit": {
-        "title": "Sanctuary & Hours",
-        "image": "/images/locations/location-1.webp",
-        "imageAlt": "Arched courtyard at our flagship clinic",
-        "items": [
-          {
-            "label": "Flagship Clinic:",
-            "value": "240 Bellevue Arch, Suite 100"
-          },
-          {
-            "label": "Monday – Friday:",
-            "value": "7:00 AM – 6:00 PM"
-          },
-          {
-            "label": "Saturday:",
-            "value": "8:00 AM – 1:00 PM"
-          }
-        ]
-      },
       "bottomLinks": [
         {
           "label": "Privacy Policy",
@@ -238,7 +219,13 @@
         "text": "© 2026 Fertiora Fertility Clinic. All rights reserved. Powered by",
         "platform": "Lestow",
         "platformHref": "https://lestow.com"
-      }
+      },
+      "contact": {
+        "title": "Contact",
+        "address": "240 Bellevue Arch, Suite 100"
+      },
+      "image": "/images/banners/footer.webp",
+      "imageAlt": "Sunlit arched corridor at our clinic"
     },
     "CtaBanner": {
       "image": "/images/home/cta-bg.webp",
@@ -1014,7 +1001,31 @@
       "Services": {
         "eyebrow": "Services",
         "title": "Support at",
-        "accent": "every step"
+        "accent": "every step",
+        "image": "/images/home/services.webp",
+        "imageAlt": "Our doctor talking with an expecting couple in a bright arched room",
+        "rows": [
+          {
+            "slug": "assessment",
+            "text": "Comprehensive health & fertility evaluation.",
+            "image": "/images/home/service-assessment.webp"
+          },
+          {
+            "slug": "testing",
+            "text": "Advanced diagnostic screening & hormone mapping.",
+            "image": "/images/home/service-testing.webp"
+          },
+          {
+            "slug": "consultation",
+            "text": "Personalised treatment planning & clinical guidance.",
+            "image": "/images/home/service-consultation.webp"
+          },
+          {
+            "slug": "donor-programs",
+            "text": "Compassionate donor & surrogacy options.",
+            "image": "/images/home/service-donor-programs.webp"
+          }
+        ]
       },
       "Testimonials": {
         "eyebrow": "Family Stories",
@@ -1025,7 +1036,6 @@
           "label": "Read all success stories",
           "href": "/resources/testimonials"
         },
-        "storyLink": "Read their story",
         "previous": "Previous story",
         "next": "Next story",
         "goTo": "Show story"
@@ -1047,7 +1057,7 @@
         "title": "About"
       },
       "PageBanner": {
-        "image": "/images/about/banner.webp",
+        "image": "/images/banners/about.webp",
         "eyebrow": "About Fertiora",
         "title": "Guided by Science,",
         "accent": "Led by Heart.",
@@ -1056,7 +1066,11 @@
             "label": "About"
           }
         ],
-        "arch": "/images/testimonials/t6.webp"
+        "variant": "collage",
+        "gallery": [
+          "/images/testimonials/t6.webp",
+          "/images/banners/resources.webp"
+        ]
       },
       "Story": {
         "title": "25 years of",
@@ -1077,7 +1091,11 @@
             "value": "3",
             "label": "Clinics"
           }
-        ]
+        ],
+        "button": {
+          "label": "Meet Our Doctors",
+          "href": "/doctors"
+        }
       },
       "Values": {
         "title": "What we",
@@ -1106,7 +1124,7 @@
         "title": "Our Doctors"
       },
       "PageBanner": {
-        "image": "/images/doctors/banner.webp",
+        "image": "/images/banners/doctors.webp",
         "eyebrow": "Our Specialists",
         "title": "Meet the team",
         "accent": "behind your care",
@@ -1115,10 +1133,10 @@
             "label": "Doctors"
           }
         ],
-        "arch": "/images/doctors/doctor-1.webp"
+        "variant": "center"
       },
       "Band": {
-        "image": "/images/locations/banner.webp",
+        "image": "/images/banners/locations.webp",
         "title": "Talk to a",
         "accent": "specialist",
         "button": {
@@ -1127,33 +1145,11 @@
         }
       }
     },
-    "locations": {
-      "Metadata": {
-        "title": "Locations"
-      },
-      "PageBanner": {
-        "image": "/images/locations/banner.webp",
-        "eyebrow": "Locations",
-        "title": "Find your",
-        "accent": "nearest sanctuary",
-        "breadcrumbs": [
-          {
-            "label": "Locations"
-          }
-        ],
-        "arch": "/images/locations/location-1.webp"
-      },
-      "flagshipLabel": "Flagship",
-      "button": {
-        "label": "Book here",
-        "href": "/contact"
-      }
-    },
     "treatment-detail": {
       "Metadata": {
         "title": "Treatments"
       },
-      "bannerImage": "/images/treatments/banner.webp",
+      "bannerImage": "/images/banners/treatments.webp",
       "eyebrow": "Treatment",
       "breadcrumb": "Treatments",
       "button": {
@@ -1177,7 +1173,7 @@
       "Metadata": {
         "title": "Services"
       },
-      "bannerImage": "/images/services/banner.webp",
+      "bannerImage": "/images/banners/services.webp",
       "eyebrow": "Service",
       "breadcrumb": "Services",
       "button": {
@@ -1202,7 +1198,7 @@
         "title": "IVF Process"
       },
       "PageBanner": {
-        "image": "/images/resources/banner.webp",
+        "image": "/images/home/services.webp",
         "eyebrow": "Resources",
         "title": "The IVF process,",
         "accent": "step by step",
@@ -1214,7 +1210,7 @@
             "label": "IVF Process"
           }
         ],
-        "arch": "/images/services/assessment.webp"
+        "variant": "arch"
       },
       "image": "/images/resources/process.webp",
       "imageAlt": "A couple walking together",
@@ -1233,7 +1229,7 @@
         "title": "Success Rates"
       },
       "PageBanner": {
-        "image": "/images/resources/banner.webp",
+        "image": "/images/testimonials/t3.webp",
         "eyebrow": "Resources",
         "title": "Our",
         "accent": "success rates",
@@ -1245,7 +1241,7 @@
             "label": "Success Rates"
           }
         ],
-        "arch": "/images/resources/success.webp"
+        "variant": "full"
       },
       "image": "/images/resources/success.webp",
       "imageAlt": "Mother holding her newborn",
@@ -1256,7 +1252,7 @@
         "title": "FAQs"
       },
       "PageBanner": {
-        "image": "/images/resources/banner.webp",
+        "image": "/images/banners/resources.webp",
         "eyebrow": "Resources",
         "title": "Frequently asked",
         "accent": "questions",
@@ -1268,7 +1264,7 @@
             "label": "FAQs"
           }
         ],
-        "arch": "/images/resources/faq.webp"
+        "variant": "pill"
       },
       "image": "/images/resources/faq.webp",
       "imageAlt": "Friendly nurse welcoming a patient"
@@ -1278,7 +1274,7 @@
         "title": "Testimonials"
       },
       "PageBanner": {
-        "image": "/images/resources/banner.webp",
+        "image": "/images/testimonials/t1.webp",
         "eyebrow": "Resources",
         "title": "Stories from",
         "accent": "our families",
@@ -1290,7 +1286,11 @@
             "label": "Testimonials"
           }
         ],
-        "arch": "/images/testimonials/t1.webp"
+        "variant": "collage",
+        "gallery": [
+          "/images/testimonials/t3.webp",
+          "/images/testimonials/t6.webp"
+        ]
       }
     },
     "contact": {
@@ -1298,7 +1298,7 @@
         "title": "Contact Us"
       },
       "PageBanner": {
-        "image": "/images/contact/banner.webp",
+        "image": "/images/banners/contact.webp",
         "eyebrow": "Contact Us",
         "title": "Let's start a",
         "accent": "conversation",
@@ -1307,7 +1307,7 @@
             "label": "Contact Us"
           }
         ],
-        "arch": "/images/contact/contact.webp"
+        "variant": "arch"
       },
       "image": "/images/contact/contact.webp",
       "imageAlt": "Fertiora reception",
@@ -1335,6 +1335,15 @@
           "title": "Thank you",
           "text": "Our care team will contact you within one business day."
         }
+      },
+      "Locations": {
+        "title": "Visit our",
+        "accent": "clinics",
+        "flagshipLabel": "Flagship",
+        "button": {
+          "label": "Get Directions",
+          "href": "https://www.google.com/maps/search/?api=1&query="
+        }
       }
     },
     "blog": {
@@ -1342,7 +1351,7 @@
         "title": "Blog"
       },
       "PageBanner": {
-        "image": "/images/blog/banner.webp",
+        "image": "/images/banners/blog.webp",
         "eyebrow": "Blog",
         "title": "Insights &",
         "accent": "guidance",
@@ -1351,7 +1360,7 @@
             "label": "Blog"
           }
         ],
-        "arch": "/images/blog/what-to-expect-first-ivf-cycle.webp"
+        "variant": "full"
       },
       "readMore": "Read Article"
     },
@@ -1399,7 +1408,7 @@
           ]
         }
       ],
-      "bannerImage": "/images/about/banner.webp"
+      "bannerImage": "/images/banners/locations.webp"
     }
   }
 }

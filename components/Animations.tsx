@@ -2,35 +2,39 @@
 
 import { useEffect } from "react";
 
-const SELECTOR = "[data-reveal], [data-count], .grow-bar";
+const SELECTOR = "[data-reveal], .grow-bar";
 
-function countUp(el: HTMLElement) {
-  const node = el.firstChild;
-  const full = node?.nodeValue ?? "";
-  const match = full.match(/^([\d,]+)(.*)$/);
-  if (!node || !match || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const target = Number(match[1].replace(/,/g, ""));
-  const start = performance.now();
-  const tick = (now: number) => {
-    const t = Math.min((now - start) / 1600, 1);
-    const value = Math.round(target * (1 - Math.pow(1 - t, 3)));
-    node.nodeValue = t < 1 ? value.toLocaleString("en-US") + match[2] : full;
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
+const frames: Record<string, Keyframe[]> = {
+  up: [{ opacity: 0, transform: "translateY(36px)" }, { opacity: 1, transform: "none" }],
+  left: [{ opacity: 0, transform: "translateX(-48px)" }, { opacity: 1, transform: "none" }],
+  right: [{ opacity: 0, transform: "translateX(48px)" }, { opacity: 1, transform: "none" }],
+  zoom: [{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }],
+  arch: [{ opacity: 0, clipPath: "inset(100% 0 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }],
+  bar: [{ scale: "0 1" }, { scale: "1 1" }],
+};
 
-/** One observer for the whole site: elements opt in with data attributes. */
+/**
+ * One observer for the whole site: elements opt in with data attributes.
+ * It animates with the Web Animations API and never edits the DOM, because this
+ * can run before a streamed part of the page has hydrated.
+ */
 export default function Animations() {
   useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
           io.unobserve(el);
-          el.setAttribute("data-shown", "");
-          if (el.hasAttribute("data-count")) countUp(el);
+          const type = el.classList.contains("grow-bar") ? "bar" : el.dataset.reveal || "up";
+          el.animate(frames[type] ?? frames.up, {
+            duration: type === "bar" ? 1400 : type === "arch" ? 1100 : 800,
+            delay: parseFloat(el.style.getPropertyValue("--d")) || 0,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "both",
+          });
         }
       },
       { rootMargin: "0px 0px -40px 0px" },
@@ -39,7 +43,7 @@ export default function Animations() {
     const seen = new WeakSet<Element>();
     const scan = () => {
       document.querySelectorAll(SELECTOR).forEach((el) => {
-        if (seen.has(el) || el.hasAttribute("data-shown")) return;
+        if (seen.has(el)) return;
         seen.add(el);
         io.observe(el);
       });

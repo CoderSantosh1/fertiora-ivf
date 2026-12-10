@@ -15,7 +15,8 @@ export type Picture = { image: string; imageAlt: string };
 
 export type PageBanner = {
   image: string;
-  arch?: string;
+  variant?: string; // "pill" (default) | "full" | "arch" | "collage" | "center"
+  gallery?: string[];
   eyebrow: string;
   title: string;
   accent?: string;
@@ -39,7 +40,9 @@ export type FooterData = {
   email: string;
   socials: { label: string; icon: string; href: string }[];
   columns: { title: string; links: Link[] }[];
-  visit: { title: string; image: string; imageAlt: string; items: { label: string; value: string }[] };
+  contact: { title: string; address: string };
+  image: string;
+  imageAlt: string;
   bottomLinks: Link[];
   copyright: { text: string; platform: string; platformHref: string };
 };
@@ -125,23 +128,22 @@ export type PagesData = {
     Treatments: Heading;
     Stats: { items: Stat[] };
     Process: Heading & { button: Link; steps: (Step & { image: string })[] };
-    Services: Heading;
-    Testimonials: Heading & { text: string; button: Link; storyLink: string; previous: string; next: string; goTo: string };
+    Services: Heading & Picture & { rows: { slug: string; text: string; image: string }[] };
+    Testimonials: Heading & { text: string; button: Link; previous: string; next: string; goTo: string };
     Blog: Heading & { button: Link; readMore: string; limit: number };
   };
   about: BannerPage & {
-    Story: Heading & Picture & { text: string; stats: Stat[] };
+    Story: Heading & Picture & { text: string; button: Link; stats: Stat[] };
     Values: Heading & { items: { title: string; text: string; image: string }[] };
   };
   doctors: BannerPage & { Band: Band };
-  locations: BannerPage & { flagshipLabel: string; button: Link };
   "treatment-detail": DetailPage;
   "service-detail": DetailPage;
   "ivf-process": BannerPage & { Band: Band };
   "success-rates": BannerPage & Picture & { disclaimer: string };
   faqs: BannerPage & Picture;
   testimonials: BannerPage;
-  contact: BannerPage & Picture & { email: string; Form: ContactFormData };
+  contact: BannerPage & Picture & { email: string; Form: ContactFormData; Locations: { title: string; accent: string; flagshipLabel: string; button: Link } };
   blog: BannerPage & { readMore: string };
   legal: { bannerImage: string; note: string; items: { slug: string; title: string; text: string[] }[] };
   "blog-detail": { backLink: Link; author: string; relatedTitle: string };

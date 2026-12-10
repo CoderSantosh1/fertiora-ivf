@@ -8,6 +8,9 @@ import { pages, shared } from "@/data";
 const page = pages["blog-detail"];
 const { posts } = shared;
 
+// every slug is prerendered below, so reading params outside <Suspense> is fine
+export const instant = false;
+
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }

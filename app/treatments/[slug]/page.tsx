@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Container, CTA, ImageBand, PageHero, PhotoCard, SectionHeading } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { Container, CTA, ImageBand, PhotoCard, SectionHeading } from "@/components/ui";
 import { pages, shared } from "@/data";
 
 const page = pages["treatment-detail"];
 const { treatments } = shared;
+
+// every slug is prerendered below, so reading params outside <Suspense> is fine
+export const instant = false;
 
 export function generateStaticParams() {
   return treatments.map((t) => ({ slug: t.slug }));
@@ -25,18 +29,20 @@ export default async function Page({ params }: PageProps<"/treatments/[slug]">) 
 
   return (
     <>
-      <PageHero image={page.bannerImage} arch={item.image} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
+      <PageHero image={page.bannerImage} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
 
-      {/* what is included, as arch photo cards */}
+      {/* bento: one big photo, highlights around it */}
       <section className="bg-[#faf7f1] py-14 sm:py-20">
-        <Container>
-          <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {item.highlights.map((h, i) => (
-              <li key={h} data-reveal="zoom" style={{ "--d": `${i * 110}ms` } as React.CSSProperties} className="glass-frame grid min-h-36 place-items-center rounded-t-full rounded-b-2xl px-4 pb-6 pt-10 text-center font-serif text-base font-semibold text-plum shadow-lg shadow-rose/10 sm:text-lg">
-                {h}
-              </li>
-            ))}
-          </ul>
+        <Container className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+          <div data-reveal="arch" className="relative min-h-80 overflow-hidden rounded-t-full rounded-b-3xl sm:col-span-2 lg:row-span-2 lg:min-h-[30rem]">
+            <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="kenburns object-cover" />
+          </div>
+          {item.highlights.map((h, i) => (
+            <div key={h} data-reveal="zoom" style={{ "--d": `${i * 120}ms` } as React.CSSProperties} className={`lift flex min-h-36 flex-col justify-between rounded-3xl p-6 ${i % 3 === 0 ? "bg-plum text-white" : "bg-white text-plum shadow-sm"}`}>
+              <span className="font-serif text-3xl text-rose">0{i + 1}</span>
+              <p className="mt-4 font-serif text-lg font-semibold leading-snug">{h}</p>
+            </div>
+          ))}
         </Container>
       </section>
 

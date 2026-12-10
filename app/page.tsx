@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Stories from "@/components/Stories";
+import CountUp from "@/components/CountUp";
 import { Button, Container, CTA, Eyebrow, PhotoCard, SectionHeading } from "@/components/ui";
 import { common, pages, shared } from "@/data";
 
@@ -90,7 +91,7 @@ export default function Home() {
                 </span>
               ))}
             </div>
-            <div className="mt-8"><Button href={About.button.href} variant="outline">{About.button.label}</Button></div>
+            <div className="mt-8"><Button href={About.button.href}>{About.button.label} →</Button></div>
           </div>
         </Container>
       </section>
@@ -113,7 +114,7 @@ export default function Home() {
           <dl className="grid grid-cols-2 gap-x-3 gap-y-8 text-center sm:gap-8 lg:grid-cols-4">
             {Stats.items.map(({ value, label }, i) => (
               <div key={label} data-reveal="zoom" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
-                <dt data-count className="font-serif text-3xl font-bold text-rose sm:text-5xl">{value}</dt>
+                <dt className="font-serif text-3xl font-bold text-rose sm:text-5xl"><CountUp value={value} /></dt>
                 <dd className="mt-2 text-sm text-ink/70">{label}</dd>
               </div>
             ))}
@@ -151,19 +152,54 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="py-14 sm:py-24">
-        <Container>
-          <SectionHeading {...Services} />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {services.map((s, i) => (
-              <PhotoCard index={i} key={s.slug} href={`/services/${s.slug}`} src={s.image} title={s.shortTitle} />
-            ))}
+      <section className="relative overflow-hidden bg-[#faf7f1] lg:grid lg:grid-cols-[47.5%_1fr]">
+        <div className="bg-[#f4efe5] px-5 py-10 sm:px-10 sm:py-16 lg:flex lg:items-center lg:justify-center">
+          <div data-reveal="arch" className="relative mx-auto aspect-[774/916] w-full max-w-xl overflow-hidden rounded-t-full">
+            <Image src={Services.image} alt={Services.imageAlt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="kenburns object-cover" />
           </div>
-        </Container>
+        </div>
+
+        {/* soft leaf shadow, top right */}
+        <svg viewBox="0 0 200 200" className="sway pointer-events-none absolute -right-6 -top-8 h-72 w-72 text-ink/[0.07] blur-[3px]" fill="currentColor" aria-hidden>
+          <path d="M196 8C150 40 105 85 70 160l5 3C112 92 155 50 199 14Z" />
+          {[[160, 40, -75], [135, 62, -80], [112, 90, -85], [93, 120, -90], [170, 52, 15], [146, 80, 20], [124, 108, 25], [106, 138, 30]].map(([x, y, r]) => (
+            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="34" ry="8" transform={`rotate(${r} ${x} ${y}) translate(-30 0)`} />
+          ))}
+        </svg>
+
+        <div className="relative flex flex-col justify-center px-5 py-14 sm:px-10 lg:px-16 lg:py-20">
+          <div className="w-full max-w-3xl">
+            <SectionHeading eyebrow={Services.eyebrow} title={Services.title} accent={Services.accent} />
+            <ul className="mt-9">
+              {Services.rows.map((row, i) => {
+                const service = services.find((s) => s.slug === row.slug)!;
+                const delay = { "--d": `${i * 140}ms` } as React.CSSProperties;
+                return (
+                  <li key={row.slug}>
+                    <span aria-hidden className="grow-bar block h-px bg-gold/40" style={delay} />
+                    <div data-reveal="right" style={delay}>
+                      <Link href={`/services/${row.slug}`} className="group flex items-center gap-4 rounded-2xl py-5 transition-all duration-300 hover:bg-white hover:px-4 hover:shadow-lg hover:shadow-rose/10 sm:gap-7">
+                        <span className="w-9 shrink-0 font-serif text-2xl font-bold text-rose transition group-hover:scale-110 sm:w-11 sm:text-3xl">0{i + 1}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-serif text-xl font-bold text-plum transition group-hover:text-rose-deep sm:text-3xl">{service.shortTitle}</span>
+                          <span className="mt-1 block text-sm text-ink/80 sm:text-base">{row.text}</span>
+                        </span>
+                        <span aria-hidden className="hidden text-xl text-rose-deep opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:opacity-100 sm:block">→</span>
+                        <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-1 ring-rose/20 transition duration-300 group-hover:ring-4 group-hover:ring-rose/50 sm:h-24 sm:w-24">
+                          <Image src={row.image} alt="" fill sizes="6rem" className="object-cover transition duration-500 group-hover:scale-110" />
+                        </span>
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="overflow-hidden bg-[#f7ede5] py-14 sm:py-24">
+      <section className="overflow-hidden bg-plum py-14 text-white sm:py-24 [&_h2]:!text-white [&_h2+p]:!text-white/70">
         <Container>
           <SectionHeading center {...Testimonials} />
           <Stories {...Testimonials} items={testimonials} star={common.Icons.star} ratingAria={common.Labels.ratingAria} />
@@ -186,18 +222,7 @@ export default function Home() {
                 <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-rose-deep">{featured.category} · {featured.read}</p>
                 <h3 className="mt-2 text-2xl font-bold leading-snug transition group-hover:text-rose-deep sm:text-3xl">{featured.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink/75">{featured.excerpt}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
-                  {featured.authorImage && (
-                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full">
-                      <Image src={featured.authorImage} alt="" fill sizes="44px" className="object-cover object-top" />
-                    </span>
-                  )}
-                  <span>
-                    <strong className="block text-plum">{featured.author}</strong>
-                    <span className="text-ink/60">{featured.authorRole} · {featured.date}</span>
-                  </span>
-                  <span className="ml-auto font-semibold text-rose-deep">{Blog.readMore} →</span>
-                </div>
+               
               </Link>
             </article>
             <ul className="divide-y divide-rose/20">

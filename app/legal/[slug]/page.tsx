@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Container, PageHero } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { Container } from "@/components/ui";
 import { common, pages } from "@/data";
 
 const { items, note, bannerImage } = pages.legal;
+
+// every slug is prerendered below, so reading params outside <Suspense> is fine
+export const instant = false;
 
 export function generateStaticParams() {
   return items.map((p) => ({ slug: p.slug }));
@@ -21,7 +25,7 @@ export default async function Legal({ params }: PageProps<"/legal/[slug]">) {
 
   return (
     <>
-      <PageHero image={bannerImage} eyebrow={common.Header.logoText} title={page.title} breadcrumbs={[{ label: page.title }]} />
+      <PageHero variant="center" image={bannerImage} eyebrow={common.Header.logoText} title={page.title} breadcrumbs={[{ label: page.title }]} />
       <section className="py-12 sm:py-20">
         <Container className="max-w-3xl">
           <div className="space-y-5 text-base leading-8 text-ink/85">

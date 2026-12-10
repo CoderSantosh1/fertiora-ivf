@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // the old Locations page now lives on the contact page
+  async redirects() {
+    return [{ source: "/locations", destination: "/contact#locations", permanent: true }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

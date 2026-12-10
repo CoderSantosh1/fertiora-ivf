@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, CTA, PageHero, PhotoTile, SectionHeading } from "@/components/ui";
+import CountUp from "@/components/CountUp";
+import PageHero from "@/components/PageHero";
+import { Button, Container, CTA, PhotoTile, SectionHeading } from "@/components/ui";
 import { pages } from "@/data";
 
 const page = pages.about;
@@ -23,11 +25,12 @@ export default function About() {
             <dl className="mt-8 grid grid-cols-3 gap-3 text-center">
               {Story.stats.map(({ value, label }) => (
                 <div key={label} className="rounded-t-full rounded-b-2xl border border-gold/60 px-1 pb-4 pt-8">
-                  <dt data-count className="font-serif text-2xl font-bold text-rose-deep sm:text-3xl">{value}</dt>
+                  <dt className="font-serif text-2xl font-bold text-rose-deep sm:text-3xl"><CountUp value={value} /></dt>
                   <dd className="text-xs uppercase tracking-wider text-ink/60">{label}</dd>
                 </div>
               ))}
             </dl>
+            <div className="mt-8"><Button href={Story.button.href}>{Story.button.label} →</Button></div>
           </div>
         </Container>
       </section>

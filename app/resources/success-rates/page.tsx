@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, CTA, PageHero } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import { Container, CTA } from "@/components/ui";
 import { pages, shared } from "@/data";
 
 const page = pages["success-rates"];
@@ -11,24 +12,24 @@ export default function SuccessRates() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="relative isolate overflow-hidden py-16 sm:py-24">
-        <Image src={page.image} alt={page.imageAlt} fill sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-plum/45" aria-hidden />
+      <section className="bg-[#faf7f1] py-14 sm:py-24">
         <Container>
-          <div data-reveal="zoom" className="mx-auto max-w-2xl space-y-7 rounded-3xl bg-cream/95 p-6 shadow-xl sm:p-10">
-            {shared.successRates.map((r) => (
-              <div key={r.age}>
-                <div className="mb-2 flex justify-between text-sm font-medium">
-                  <span>{r.age}</span>
-                  <span className="font-serif text-xl font-bold text-rose-deep">{r.rate}%</span>
+          <ul className="flex flex-wrap justify-center gap-6 sm:gap-8">
+            {shared.successRates.map((r, i) => (
+              <li key={r.age} data-reveal="zoom" style={{ "--d": `${i * 130}ms` } as React.CSSProperties} className="w-36 text-center sm:w-48">
+                <div className="lift grid aspect-square place-items-center rounded-full p-3 shadow-lg shadow-rose/10" style={{ background: `conic-gradient(var(--color-rose) ${r.rate}%, var(--color-rose-soft) 0)` }}>
+                  <div className="grid h-full w-full place-items-center rounded-full bg-[#faf7f1]">
+                    <span className="font-serif text-3xl font-bold text-plum sm:text-5xl">{r.rate}%</span>
+                  </div>
                 </div>
-                <div className="h-3 overflow-hidden rounded-full bg-rose-soft" role="img" aria-label={`${r.age}: ${r.rate}%`}>
-                  <div className="grow-bar h-full rounded-full bg-gradient-to-r from-rose to-rose-deep" style={{ width: `${r.rate}%` }} />
-                </div>
-              </div>
+                <p className="mt-4 font-serif text-lg font-semibold text-plum">{r.age}</p>
+              </li>
             ))}
-            <p className="text-xs text-ink/60">{page.disclaimer}</p>
+          </ul>
+          <div data-reveal="arch" className="relative mt-14 h-64 overflow-hidden rounded-t-[999px] rounded-b-3xl sm:h-96">
+            <Image src={page.image} alt={page.imageAlt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
           </div>
+          <p className="mt-5 text-center text-xs text-ink/60">{page.disclaimer}</p>
         </Container>
       </section>
       <CTA />

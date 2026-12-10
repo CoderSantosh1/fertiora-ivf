@@ -51,3 +51,15 @@ Placeholders are created automatically by `npm run images:placeholders`; they ne
 | `blog/emotional-wellbeing-during-treatment.webp` | 1200x800 | Landscape 3:2. A person doing gentle yoga or meditation in a sunlit room with plants. Soft natural daylight, warm cream and travertine tones, muted rose-gold accents, calm luxury fertility clinic aesthetic, photorealistic, shallow depth of field, no text, no logos, no watermarks. |
 | `blog/frozen-embryo-transfer-explained.webp` | 1200x800 | Landscape 3:2. Soft abstract icy crystals with warm golden light, clean and hopeful. Soft natural daylight, warm cream and travertine tones, muted rose-gold accents, calm luxury fertility clinic aesthetic, photorealistic, shallow depth of field, no text, no logos, no watermarks. |
 | `contact/contact.webp` | 1000x1250 | Portrait 4:5. Inviting clinic reception with white orchids and arched window, no people. Soft natural daylight, warm cream and travertine tones, muted rose-gold accents, calm luxury fertility clinic aesthetic, photorealistic, shallow depth of field, no text, no logos, no watermarks. |
+
+## Banner photos (public/images/banners)
+Free Unsplash photos, images.unsplash.com ids:
+- about.webp: photo-1710897872520-fc426ee7d27f
+- doctors.webp: photo-1758691462878-6edc3d3da1be
+- locations.webp: photo-1546946260-a6ec67922566
+- contact.webp: photo-1660917461557-40285d80c5b8
+- blog.webp: photo-1553377850-703baba81d2d
+- resources.webp: photo-1692851126319-6917b6ea7f83
+- treatments.webp: photo-1614308460927-5024ba2e1dcb
+- services.webp: photo-1758273241078-8eec353836be
+- footer.webp: photo-1687579520868-b22b33ca8fa5
