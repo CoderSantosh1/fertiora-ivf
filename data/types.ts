@@ -17,6 +17,7 @@ export type PageBanner = {
   image: string;
   variant?: string; // "pill" (default) | "full" | "arch" | "collage" | "center"
   gallery?: string[];
+  hideButton?: boolean;
   eyebrow: string;
   title: string;
   accent?: string;
@@ -121,7 +122,16 @@ export type ContactFormData = {
   success: { icon: string; title: string; text: string };
 };
 
+export type BookingFormData = {
+  labels: Record<"treatment" | "clinic" | "date" | "time" | "name" | "phone" | "email", string>;
+  treatments: string[];
+  slots: string[];
+  submit: string;
+  success: { icon: string; title: string; text: string };
+};
+
 export type PagesData = {
+  "book-consultation": Picture & { Metadata: { title: string }; eyebrow: string; title: string; accent: string; steps: string[]; Form: BookingFormData };
   home: {
     Hero: Picture & { titleLines: string[]; accent: string; text: string; primary: Link; secondary: Link; decorImage: string };
     About: Heading & Picture & { text: string; badges: { icon: string; label: string }[]; button: Link };

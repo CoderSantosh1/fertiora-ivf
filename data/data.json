@@ -100,7 +100,7 @@
       ],
       "cta": {
         "label": "Book Consultation",
-        "href": "/contact"
+        "href": "/book-consultation"
       },
       "labels": {
         "mainNav": "Main",
@@ -192,7 +192,7 @@
             },
             {
               "label": "Treatment Financing",
-              "href": "/contact"
+              "href": "/book-consultation"
             }
           ]
         }
@@ -233,7 +233,7 @@
       "accent": "family story",
       "primary": {
         "label": "Book Consultation",
-        "href": "/contact"
+        "href": "/book-consultation"
       },
       "secondary": {
         "label": "View Success Rates",
@@ -910,7 +910,7 @@
         "text": "A holistic IVF sanctuary where advanced reproductive science meets deeply personal care.",
         "primary": {
           "label": "Book Consultation",
-          "href": "/contact"
+          "href": "/book-consultation"
         },
         "secondary": {
           "label": "Explore the IVF Process",
@@ -1141,7 +1141,7 @@
         "accent": "specialist",
         "button": {
           "label": "Book Consultation",
-          "href": "/contact"
+          "href": "/book-consultation"
         }
       }
     },
@@ -1154,7 +1154,7 @@
       "breadcrumb": "Treatments",
       "button": {
         "label": "Book Consultation",
-        "href": "/contact"
+        "href": "/book-consultation"
       },
       "steps": {
         "title": "How it",
@@ -1178,7 +1178,7 @@
       "breadcrumb": "Services",
       "button": {
         "label": "Book Consultation",
-        "href": "/contact"
+        "href": "/book-consultation"
       },
       "steps": {
         "title": "How it",
@@ -1220,7 +1220,7 @@
         "accent": "first step",
         "button": {
           "label": "Book Consultation",
-          "href": "/contact"
+          "href": "/book-consultation"
         }
       }
     },
@@ -1307,7 +1307,8 @@
             "label": "Contact Us"
           }
         ],
-        "variant": "arch"
+        "variant": "arch",
+        "hideButton": true
       },
       "image": "/images/contact/contact.webp",
       "imageAlt": "Fertiora reception",
@@ -1329,7 +1330,7 @@
           "Embryo Freezing",
           "Donor Programs"
         ],
-        "submit": "Request Appointment",
+        "submit": "Submit Request",
         "success": {
           "icon": "🌸",
           "title": "Thank you",
@@ -1409,6 +1410,52 @@
         }
       ],
       "bannerImage": "/images/banners/locations.webp"
+    },
+    "book-consultation": {
+      "Metadata": {
+        "title": "Book Consultation"
+      },
+      "eyebrow": "Book Consultation",
+      "title": "Reserve your",
+      "accent": "first visit",
+      "image": "/images/home/services.webp",
+      "imageAlt": "Our doctor welcoming an expecting couple",
+      "steps": [
+        "Choose a time",
+        "We call to confirm",
+        "Meet your specialist"
+      ],
+      "Form": {
+        "labels": {
+          "treatment": "What would you like to discuss?",
+          "clinic": "Clinic",
+          "date": "Preferred date",
+          "time": "Preferred time",
+          "name": "Full name",
+          "phone": "Phone",
+          "email": "Email"
+        },
+        "treatments": [
+          "Consultation",
+          "IVF",
+          "IUI",
+          "ICSI",
+          "Egg Freezing",
+          "Embryo Freezing",
+          "Donor Programs"
+        ],
+        "slots": [
+          "Morning",
+          "Afternoon",
+          "Evening"
+        ],
+        "submit": "Request Appointment",
+        "success": {
+          "icon": "🌸",
+          "title": "Thank you",
+          "text": "Our care team will contact you within one business day."
+        }
+      }
     }
   }
 }

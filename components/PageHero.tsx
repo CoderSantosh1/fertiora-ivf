@@ -6,12 +6,8 @@ import type { PageBanner } from "@/data/types";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-/**
- * Page banner. `variant` gives each page its own composition:
- * pill (photo in a half pill), full (photo edge to edge), arch (tall arch beside the title),
- * collage (three arches) and center (title above a wide photo).
- */
-export default function PageHero({ eyebrow, title, accent, text, breadcrumbs, image, variant = "pill", gallery = [] }: PageBanner) {
+
+export default function PageHero({ eyebrow, title, accent, text, breadcrumbs, image, variant = "pill", gallery = [], hideButton }: PageBanner) {
   const light = variant === "full";
   const center = variant === "center";
   const link = light ? "hover:text-white" : "hover:text-rose-deep";
@@ -31,7 +27,7 @@ export default function PageHero({ eyebrow, title, accent, text, breadcrumbs, im
         {title} {accent && <span className={center ? "text-rose" : "block text-rose"}>{accent}</span>}
       </h1>
       {text && <p style={delay(380)} className={`rise mt-5 text-base sm:text-lg ${light ? "text-white/85" : "text-ink/80"}`}>{text}</p>}
-      <div style={delay(480)} className="rise mt-8"><Button href={common.Header.cta.href}>{common.Header.cta.label}</Button></div>
+      {!hideButton && <div style={delay(480)} className="rise mt-8"><Button href={common.Header.cta.href}>{common.Header.cta.label}</Button></div>}
     </div>
   );
 
