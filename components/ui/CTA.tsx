@@ -21,7 +21,6 @@ export function CTA() {
             <p className="mt-5 text-base leading-[30px] text-white/85 sm:text-lg">{cta.text}</p>
             <div data-reveal style={{ "--d": "350ms" } as React.CSSProperties} className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Button href={cta.primary.href}>{cta.primary.label} →</Button>
-              <Link href={cta.secondary.href} className="font-semibold text-white hover:text-blush">{cta.secondary.label} →</Link>
             </div>
           </div>
         </div>
