@@ -99,12 +99,14 @@ export type SharedData = {
   testimonials: Testimonial[];
   posts: Post[];
   faqs: { q: string; a: string }[];
-  processSteps: (Step & { image: string })[];
-  successRates: { age: string; rate: number }[];
 };
 
 /* ---------- pages ---------- */
 type BannerPage = { Metadata: Metadata; PageBanner: PageBanner };
+
+export type CardsPage = BannerPage & {
+  Cards: Heading & { items: { title: string; text: string; image: string; href?: string }[] };
+};
 
 export type DetailPage = {
   Metadata: Metadata;
@@ -138,7 +140,8 @@ export type PagesData = {
     About: Heading & Picture & { inset: string; text: string; badges: { icon: string; label: string }[]; button: Link };
     Treatments: Heading;
     Stats: { items: Stat[] };
-    Process: Heading & Picture & { text: string; chip: { title: string; text: string }; button: Link; steps: (Step & { image: string })[] };
+    Gallery: Heading & { items: { image: string; label: string }[]; tour: { title: string; label: string; href: string } };
+    Services: Heading & Picture & { text: string; button: Link; badge: string; team: { title: string; members: string[] }; active: number; items: { title: string; text: string; href: string }[] };
     Testimonials: Heading & { score: string; caption: string; previous: string; next: string };
     Blog: Heading & { button: Link; readMore: string; limit: number };
   };
@@ -149,8 +152,9 @@ export type PagesData = {
   doctors: BannerPage & { Band: Band };
   "treatment-detail": DetailPage;
   "service-detail": DetailPage;
-  "ivf-process": BannerPage & { Band: Band };
-  "success-rates": BannerPage & Picture & { disclaimer: string };
+  gallery: BannerPage;
+  "why-choose-us": CardsPage;
+  "care-programs": CardsPage;
   faqs: BannerPage & Picture;
   testimonials: BannerPage;
   contact: BannerPage & Picture & { email: string; Form: ContactFormData; Locations: { title: string; accent: string; flagshipLabel: string; button: Link } };

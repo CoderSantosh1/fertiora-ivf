@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/locations", destination: "/contact#locations", permanent: true }];
   },
+  // sharper photos: every next/image is served at quality 90 (default is 75)
+  images: { qualities: [90] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

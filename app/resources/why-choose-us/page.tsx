@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import { CTA } from "@/components/ui";
-import SuccessRateRings from "@/components/resources/SuccessRateRings";
+import Stats from "@/components/home/Stats";
+import CardGrid from "@/components/resources/CardGrid";
 import { pages } from "@/data";
 
-const page = pages["success-rates"];
+const page = pages["why-choose-us"];
 
 export const metadata: Metadata = page.Metadata;
 
-export default function SuccessRates() {
+export default function WhyChooseUs() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <SuccessRateRings />
+      <Stats />
+      <CardGrid {...page.Cards} />
       <CTA />
     </>
   );

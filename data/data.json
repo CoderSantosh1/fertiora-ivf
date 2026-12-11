@@ -72,12 +72,16 @@
           "label": "Resources",
           "children": [
             {
-              "label": "IVF Process",
-              "href": "/resources/ivf-process"
+              "label": "Why Choose Us",
+              "href": "/resources/why-choose-us"
             },
             {
-              "label": "Success Rates",
-              "href": "/resources/success-rates"
+              "label": "Care Programs",
+              "href": "/resources/care-programs"
+            },
+            {
+              "label": "Gallery",
+              "href": "/resources/gallery"
             },
             {
               "label": "FAQs",
@@ -237,8 +241,8 @@
         "href": "/book-consultation"
       },
       "secondary": {
-        "label": "View success rates",
-        "href": "/resources/success-rates"
+        "label": "Why choose us",
+        "href": "/resources/why-choose-us"
       },
       "eyebrow": "Your journey starts here",
       "text": "Meet our fertility specialists and get a care plan built around you and your family."
@@ -842,65 +846,6 @@
         "q": "Do you support same-sex couples and single parents?",
         "a": "Absolutely. Every family is welcome, and our donor programs are designed for all paths to parenthood."
       }
-    ],
-    "processSteps": [
-      {
-        "title": "Initial Consultation",
-        "text": "Review your history and set goals.",
-        "image": "/images/figma/step-consultation.webp"
-      },
-      {
-        "title": "Testing & Planning",
-        "text": "Tests that shape your protocol.",
-        "image": "/images/figma/step-testing.webp"
-      },
-      {
-        "title": "Ovarian Stimulation",
-        "text": "10–12 days of monitored medication.",
-        "image": "/images/figma/step-stimulation.webp"
-      },
-      {
-        "title": "Egg Retrieval",
-        "text": "A short procedure, light sedation.",
-        "image": "/images/figma/step-retrieval.webp"
-      },
-      {
-        "title": "Fertilisation & Culture",
-        "text": "Embryos grow in our laboratory.",
-        "image": "/images/figma/icsi.webp"
-      },
-      {
-        "title": "Embryo Transfer",
-        "text": "A calm, quick visit.",
-        "image": "/images/figma/embryo-freezing.webp"
-      },
-      {
-        "title": "Pregnancy Test",
-        "text": "A blood test about two weeks later.",
-        "image": "/images/figma/about-couple.webp"
-      }
-    ],
-    "successRates": [
-      {
-        "age": "Under 35",
-        "rate": 68
-      },
-      {
-        "age": "35 – 37",
-        "rate": 55
-      },
-      {
-        "age": "38 – 40",
-        "rate": 41
-      },
-      {
-        "age": "41 – 42",
-        "rate": 26
-      },
-      {
-        "age": "Over 42",
-        "rate": 12
-      }
     ]
   },
   "pages": {
@@ -962,43 +907,91 @@
           }
         ]
       },
-      "Process": {
-        "eyebrow": "Your IVF Journey",
-        "title": "Your path,",
-        "accent": "step by step",
-        "button": {
-          "label": "Explore Detailed Timeline",
-          "href": "/resources/ivf-process"
-        },
-        "steps": [
+      "Gallery": {
+        "eyebrow": "Our Gallery",
+        "title": "A look inside",
+        "accent": "Fertiora",
+        "items": [
           {
-            "title": "Initial Consultation",
-            "text": "Comprehensive discussion and a tailored fertility roadmap.",
-            "image": "/images/figma/step-consultation.webp"
+            "image": "/images/figma/gallery-reception.webp",
+            "label": "Reception lounge"
           },
           {
-            "title": "Testing & Planning",
-            "text": "Personalised diagnostic mapping and health analysis.",
-            "image": "/images/figma/step-testing.webp"
+            "image": "/images/figma/ivf.webp",
+            "label": "IVF & embryology lab"
           },
           {
-            "title": "Ovarian Stimulation",
-            "text": "Monitored cycle optimisation with gentle care.",
-            "image": "/images/figma/step-stimulation.webp"
+            "image": "/images/figma/about-doctor.webp",
+            "label": "Consultation rooms"
           },
           {
-            "title": "Retrieval & Fertilisation",
-            "text": "Precise, expert laboratory procedures to create your family.",
-            "image": "/images/figma/step-retrieval.webp"
+            "image": "/images/figma/gallery-care-team.webp",
+            "label": "Our care team"
+          },
+          {
+            "image": "/images/figma/footer-newborn.webp",
+            "label": "First hello"
           }
         ],
-        "text": "Four clear stages, one care team beside you the whole way. You always know what comes next.",
-        "image": "/images/figma/step-consultation.webp",
-        "imageAlt": "A fertility doctor explaining a treatment plan to a couple",
-        "chip": {
-          "title": "One care team",
-          "text": "From first visit to embryo transfer"
+        "tour": {
+          "title": "Take a virtual tour",
+          "label": "Watch video",
+          "href": "/contact"
         }
+      },
+      "Services": {
+        "eyebrow": "Our Services",
+        "title": "Complete fertility care,",
+        "accent": "all under one roof",
+        "text": "From your first test to your baby’s first heartbeat, our specialists, embryologists and counsellors work as one team around you.",
+        "button": {
+          "label": "Book a Consultation",
+          "href": "/book-consultation"
+        },
+        "image": "/images/figma/services-care.webp",
+        "imageAlt": "A fertility specialist explaining a treatment plan to a couple",
+        "badge": "One coordinator for every step",
+        "team": {
+          "title": "Your care team",
+          "members": [
+            "Specialist",
+            "Embryologist",
+            "Counsellor"
+          ]
+        },
+        "active": 1,
+        "items": [
+          {
+            "title": "Fertility Assessment",
+            "text": "A clear picture of your fertility health and your options.",
+            "href": "/services/assessment"
+          },
+          {
+            "title": "IVF & ICSI",
+            "text": "Advanced lab care with embryo monitoring for the best chance of success.",
+            "href": "/treatments/ivf"
+          },
+          {
+            "title": "IUI Treatment",
+            "text": "A gentle, less invasive first step, timed to your natural cycle.",
+            "href": "/treatments/iui"
+          },
+          {
+            "title": "Egg & Embryo Freezing",
+            "text": "Protect your future and plan your family on your own timeline.",
+            "href": "/treatments/egg-freezing"
+          },
+          {
+            "title": "Male Fertility Care",
+            "text": "Detailed testing and focused treatment for male factor concerns.",
+            "href": "/services/testing"
+          },
+          {
+            "title": "Counselling & Support",
+            "text": "Calm, private guidance for you and your partner at every stage.",
+            "href": "/services/consultation"
+          }
+        ]
       },
       "Testimonials": {
         "eyebrow": "Family Stories",
@@ -1156,60 +1149,136 @@
         "accent": "you if"
       }
     },
-    "ivf-process": {
+    "gallery": {
       "Metadata": {
-        "title": "IVF Process"
+        "title": "Gallery"
       },
       "PageBanner": {
-        "image": "/images/figma/step-stimulation.webp",
-        "eyebrow": "Resources",
-        "title": "The IVF process,",
-        "accent": "step by step",
+        "image": "/images/figma/gallery-reception.webp",
+        "imageAlt": "The Fertiora reception lounge",
+        "eyebrow": "Gallery",
+        "title": "A look inside",
+        "accent": "Fertiora",
         "breadcrumbs": [
           {
-            "label": "Resources"
-          },
-          {
-            "label": "IVF Process"
+            "label": "Gallery"
           }
-        ],
-        "text": "From your first visit to a positive test, clearly explained."
-      },
-      "image": "/images/ivf/icsi.webp",
-      "imageAlt": "Embryologists working at a microscope",
-      "Band": {
-        "image": "/images/figma/embryo-freezing.webp",
-        "title": "Start your",
-        "accent": "first step",
-        "button": {
-          "label": "Book Consultation",
-          "href": "/book-consultation"
-        }
+        ]
       }
     },
-    "success-rates": {
+    "why-choose-us": {
       "Metadata": {
-        "title": "Success Rates"
+        "title": "Why Choose Us"
       },
       "PageBanner": {
-        "image": "/images/figma/story-family.webp",
-        "eyebrow": "Resources",
-        "title": "Our",
-        "accent": "success rates",
+        "image": "/images/figma/gallery-care-team.webp",
+        "imageAlt": "The Fertiora care team",
+        "eyebrow": "Why Choose Us",
+        "title": "Care you can",
+        "accent": "trust",
         "breadcrumbs": [
           {
-            "label": "Resources"
+            "label": "Why Choose Us"
+          }
+        ]
+      },
+      "Cards": {
+        "eyebrow": "Why Fertiora",
+        "title": "What makes us",
+        "accent": "different",
+        "items": [
+          {
+            "title": "25 years of care",
+            "text": "Experience across every kind of fertility journey.",
+            "image": "/images/figma/services-care.webp"
           },
           {
-            "label": "Success Rates"
+            "title": "Advanced lab",
+            "text": "Careful embryo monitoring and modern technology.",
+            "image": "/images/figma/ivf.webp"
+          },
+          {
+            "title": "One care team",
+            "text": "Specialists, embryologists and counsellors together.",
+            "image": "/images/figma/gallery-care-team.webp"
+          },
+          {
+            "title": "Personal plans",
+            "text": "Treatment shaped around you, not a template.",
+            "image": "/images/figma/about-doctor.webp"
+          },
+          {
+            "title": "Emotional support",
+            "text": "Someone to talk to from first visit onwards.",
+            "image": "/images/figma/about-couple.webp"
+          },
+          {
+            "title": "Clear guidance",
+            "text": "Honest answers about options, steps and timing.",
+            "image": "/images/figma/article-guide.webp"
           }
-        ],
-        "text": "Honest numbers, by age group.",
-        "imagePosition": "center 25%"
+        ]
+      }
+    },
+    "care-programs": {
+      "Metadata": {
+        "title": "Care Programs"
       },
-      "image": "/images/figma/footer-newborn.webp",
-      "imageAlt": "A father carrying his smiling child on his shoulders",
-      "disclaimer": "Illustrative figures only. Your specialist will discuss your personal chances."
+      "PageBanner": {
+        "image": "/images/figma/about-couple.webp",
+        "imageAlt": "An expecting couple",
+        "eyebrow": "Care Programs",
+        "title": "A programme for",
+        "accent": "every journey",
+        "breadcrumbs": [
+          {
+            "label": "Care Programs"
+          }
+        ]
+      },
+      "Cards": {
+        "eyebrow": "Programmes",
+        "title": "Choose your",
+        "accent": "care path",
+        "items": [
+          {
+            "title": "IVF Programme",
+            "text": "Our most complete fertility pathway.",
+            "image": "/images/figma/ivf.webp",
+            "href": "/treatments/ivf"
+          },
+          {
+            "title": "IUI Programme",
+            "text": "A gentle first step.",
+            "image": "/images/figma/iui.webp",
+            "href": "/treatments/iui"
+          },
+          {
+            "title": "Fertility Preservation",
+            "text": "Egg and embryo freezing.",
+            "image": "/images/figma/egg-freezing.webp",
+            "href": "/treatments/egg-freezing"
+          },
+          {
+            "title": "Donor Programme",
+            "text": "Guided, confidential donor support.",
+            "image": "/images/figma/embryo-freezing.webp",
+            "href": "/services/donor-programs"
+          },
+          {
+            "title": "Male Fertility",
+            "text": "Testing and focused care.",
+            "image": "/images/figma/icsi.webp",
+            "href": "/services/testing"
+          },
+          {
+            "title": "Emotional Wellness",
+            "text": "Counselling for you and your partner.",
+            "image": "/images/figma/about-doctor.webp",
+            "href": "/services/consultation"
+          }
+        ]
+      }
     },
     "faqs": {
       "Metadata": {

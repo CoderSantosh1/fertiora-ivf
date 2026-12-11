@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
-import { CTA, ImageBand } from "@/components/ui";
-import ProcessTimeline from "@/components/resources/ProcessTimeline";
+import { CTA } from "@/components/ui";
+import CardGrid from "@/components/resources/CardGrid";
 import { pages } from "@/data";
 
-const page = pages["ivf-process"];
+const page = pages["care-programs"];
 
 export const metadata: Metadata = page.Metadata;
 
-export default function Process() {
+export default function CarePrograms() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <ProcessTimeline />
-      <ImageBand {...page.Band} />
+      <CardGrid {...page.Cards} />
       <CTA />
     </>
   );

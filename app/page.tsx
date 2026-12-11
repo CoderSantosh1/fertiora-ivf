@@ -3,7 +3,8 @@ import { CTA } from "@/components/ui";
 import Stats from "@/components/home/Stats";
 import About from "@/components/home/About";
 import Treatments from "@/components/home/Treatments";
-import Process from "@/components/home/Process";
+import Gallery from "@/components/home/Gallery";
+import Services from "@/components/home/Services";
 import Testimonials from "@/components/home/Testimonials";
 import LatestPosts from "@/components/home/LatestPosts";
 import { pages } from "@/data";
@@ -15,7 +16,8 @@ export default function Home() {
       <Stats />
       <About />
       <Treatments />
-      <Process />
+      <Gallery />
+      <Services {...pages.home.Services} />
       <Testimonials />
       <LatestPosts />
       <CTA />

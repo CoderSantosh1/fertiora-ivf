@@ -5,7 +5,7 @@ import Link from "next/link";
 export function PhotoCard({ href, src, title, sub, ratio = "aspect-[4/5]", index = 0 }: { href?: string; src: string; title: string; sub?: string; ratio?: string; index?: number }) {
   const inner = (
     <>
-      <Image src={src} alt={title} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw" className="object-cover transition duration-700 group-hover:scale-105" />
+      <Image src={src} alt={title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-plum/75 via-plum/10 to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-5">
         <h3 className="break-words font-serif text-base font-bold leading-snug !text-white sm:text-xl xl:text-2xl">{title}</h3>
