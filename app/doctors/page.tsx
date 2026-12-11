@@ -12,12 +12,12 @@ export default function Doctors() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1]">
+      <section className="bg-mist">
         {shared.doctors.map((d, i) => (
           <article key={d.name} className={`py-10 sm:py-16 ${i % 2 ? "bg-sand/50" : ""}`}>
             <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-              <div data-reveal={i % 2 ? "right" : "left"} className={`mx-auto w-full max-w-sm rounded-t-full border border-gold/60 p-3 ${i % 2 ? "md:order-last" : ""}`}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+              <div data-reveal={i % 2 ? "right" : "left"} className={`mx-auto w-full max-w-sm rounded-3xl border border-gold/60 p-3 ${i % 2 ? "md:order-last" : ""}`}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
                   <Image src={d.image} alt={d.name} fill sizes="(min-width: 768px) 24rem, 90vw" className="object-cover transition duration-700 hover:scale-105" />
                 </div>
               </div>

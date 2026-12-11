@@ -15,14 +15,17 @@ export type Picture = { image: string; imageAlt: string };
 
 export type PageBanner = {
   image: string;
-  variant?: string; // "pill" (default) | "full" | "arch" | "collage" | "center"
-  gallery?: string[];
+  imageAlt?: string;
+  imagePosition?: string;
+  primary?: Link;
+  secondary?: Link;
   hideButton?: boolean;
+  floats?: Stat[];
   eyebrow: string;
   title: string;
   accent?: string;
   text?: string;
-  breadcrumbs: { label: string; href?: string }[];
+  breadcrumbs?: { label: string; href?: string }[];
 };
 
 /* ---------- common (used on every page) ---------- */
@@ -49,6 +52,7 @@ export type FooterData = {
 };
 
 export type CommonData = {
+  heroSecondary: Link;
   Metadata: { title: string; titleTemplate: string; description: string; language: string };
   Labels: { breadcrumbHome: string; breadcrumbAria: string; ratingAria: string };
   Icons: { address: string; phone: string; hours: string; email: string; check: string; star: string; badges: Record<string, string>; social: Record<string, string> };
@@ -106,7 +110,6 @@ type BannerPage = { Metadata: Metadata; PageBanner: PageBanner };
 
 export type DetailPage = {
   Metadata: Metadata;
-  bannerImage: string;
   eyebrow: string;
   breadcrumb: string;
   button: Link;
@@ -131,10 +134,10 @@ export type BookingFormData = {
 };
 
 export type PagesData = {
-  "book-consultation": Picture & { Metadata: { title: string }; eyebrow: string; title: string; accent: string; steps: string[]; Form: BookingFormData };
+  "book-consultation": Picture & { Metadata: { title: string }; eyebrow: string; title: string; accent: string; text: string; steps: string[]; Form: BookingFormData };
   home: {
-    Hero: Picture & { titleLines: string[]; accent: string; text: string; primary: Link; secondary: Link; decorImage: string };
-    About: Heading & Picture & { text: string; badges: { icon: string; label: string }[]; button: Link };
+    Hero: PageBanner;
+    About: Heading & Picture & { inset: string; text: string; badges: { icon: string; label: string }[]; button: Link };
     Treatments: Heading;
     Stats: { items: Stat[] };
     Process: Heading & { button: Link; steps: (Step & { image: string })[] };

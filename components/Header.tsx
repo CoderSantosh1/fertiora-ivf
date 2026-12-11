@@ -134,7 +134,7 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
               </Link>
             ),
           )}
-          <Link href={cta.href} className="ml-1 xl:ml-3 whitespace-nowrap rounded-full shine bg-rose px-4 xl:px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose/30 transition hover:bg-rose-deep">
+          <Link href={cta.href} className="ml-1 xl:ml-3 whitespace-nowrap rounded-xl shine bg-rose-deep px-4 xl:px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose/30 transition hover:bg-plum">
             {cta.label}
           </Link>
         </nav>
@@ -186,7 +186,7 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
               </li>
             ))}
           </ul>
-          <Link href={cta.href} onClick={close} className="mt-8 block rounded-full bg-rose py-4 text-center font-semibold text-white">
+          <Link href={cta.href} onClick={close} className="mt-8 block rounded-xl bg-rose-deep py-4 text-center font-semibold text-white">
             {cta.label}
           </Link>
         </div>

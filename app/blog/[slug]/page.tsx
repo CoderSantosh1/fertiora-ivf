@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageHero from "@/components/PageHero";
 import { Container, CTA, PhotoTile } from "@/components/ui";
 import { pages, shared } from "@/data";
 
@@ -30,16 +29,14 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
   return (
     <>
       <article>
-        <header className="relative isolate flex min-h-[26rem] items-end overflow-hidden sm:min-h-[34rem]">
-          <Image src={post.image} alt={post.title} fill priority sizes="100vw" className="kenburns -z-20 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-plum/90 via-plum/40 to-plum/10" aria-hidden />
-          <Container className="rise w-full py-10 sm:py-14">
-            <Link href={page.backLink.href} className="text-sm text-white/80 hover:text-white">{page.backLink.label}</Link>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-white/80">{post.category} · {post.read}</p>
-            <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight !text-white sm:text-4xl lg:text-5xl">{post.title}</h1>
-            <p className="mt-4 text-sm text-white/70">{post.author ?? page.author} · {post.date}</p>
-          </Container>
-        </header>
+        <PageHero
+          eyebrow={`${post.category} · ${post.read}`}
+          title={post.title}
+          text={`${post.author ?? page.author} · ${post.date}`}
+          breadcrumbs={[{ label: page.backLink.label.replace(/^←\s*/, ""), href: page.backLink.href }]}
+          image={post.image}
+          imageAlt={post.title}
+        />
         <Container className="max-w-3xl py-12 sm:py-16">
           <div className="space-y-6 text-base leading-8 text-ink/85 sm:text-lg">
             {post.body.map((para, i) => <p key={i} data-reveal>{para}</p>)}

@@ -18,8 +18,8 @@ export default function Stories({ items, star, ratingAria, button, previous, nex
     <div className="mt-12">
       <div data-reveal="zoom">
         <figure key={story.name} className="fade-in grid items-center gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-16">
-          <div className="mx-auto w-full max-w-xs rounded-t-full border border-gold/60 p-2.5">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
+          <div className="mx-auto w-full max-w-xs rounded-3xl border border-gold/60 p-2.5">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
               <Image src={story.image} alt={story.name} fill sizes="20rem" className="object-cover" />
             </div>
           </div>

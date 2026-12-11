@@ -10,11 +10,9 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-rose-deep">
+    <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-plum shadow-sm">
+      <span aria-hidden className="h-2 w-2 rounded-full bg-rose" />
       {children}
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-        <path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14ZM5 19l8-8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
     </p>
   );
 }
@@ -22,7 +20,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 export function SectionHeading({ eyebrow, title, accent, text, center = false }: { eyebrow?: string; title: string; accent?: string; text?: string; center?: boolean }) {
   return (
     <div data-reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && (center ? <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-rose-deep">{eyebrow}</p> : <Eyebrow>{eyebrow}</Eyebrow>)}
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
         {title} {accent && <span className="text-rose">{accent}</span>}
       </h2>
@@ -33,12 +31,12 @@ export function SectionHeading({ eyebrow, title, accent, text, center = false }:
 
 export function Button({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "outline" | "light" }) {
   const styles = {
-    primary: "bg-rose text-white shadow-lg shadow-rose/30 hover:bg-rose-deep",
-    outline: "border-2 border-rose-deep bg-white text-rose-deep shadow-md shadow-rose/20 hover:bg-rose-deep hover:text-white",
+    primary: "bg-rose-deep text-white shadow-lg shadow-rose/30 hover:bg-plum",
+    outline: "border border-plum/20 bg-white text-plum shadow-sm hover:border-plum hover:bg-plum hover:text-white",
     light: "bg-white text-plum hover:bg-rose-soft",
   }[variant];
   return (
-    <Link href={href} className={`shine inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold transition ${styles}`}>
+    <Link href={href} className={`shine inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-semibold transition ${styles}`}>
       {children}
     </Link>
   );
@@ -64,8 +62,8 @@ export function ImageBand({ image, title, accent, button }: BandData) {
 export function ArchStep({ image, title, text, index }: { image: string; title: string; text?: string; index: number }) {
   return (
     <li data-reveal style={{ "--d": `${(index % 4) * 130}ms` } as React.CSSProperties} className="text-center">
-      <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#faf7f1] p-1.5">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-xl">
+      <div className="lift mx-auto max-w-64 rounded-3xl border border-gold/60 bg-mist p-1.5">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
           <Image src={image} alt={title} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
         </div>
       </div>
@@ -102,7 +100,7 @@ export function PhotoCard({ href, src, title, sub, ratio = "aspect-[4/5]", index
       </div>
     </>
   );
-  const cls = `lift group relative block ${ratio} overflow-hidden rounded-t-[999px] rounded-b-3xl bg-sand shadow-lg shadow-rose/10`;
+  const cls = `lift group relative block ${ratio} overflow-hidden rounded-3xl bg-sand shadow-lg shadow-rose/10`;
   // wrapper carries the scroll reveal so it never fights the card's hover lift
   return (
     <div data-reveal style={{ "--d": `${(index % 5) * 110}ms` } as React.CSSProperties}>
@@ -114,18 +112,20 @@ export function PhotoCard({ href, src, title, sub, ratio = "aspect-[4/5]", index
 export function CTA() {
   const cta = common.CtaBanner;
   return (
-    <section className="bg-[#faf7f1] py-12 sm:py-20">
+    <section className="bg-mist py-12 sm:py-20">
       <Container>
-        <div data-reveal="zoom" className="relative isolate overflow-hidden rounded-3xl bg-[#fbf6ef] px-6 py-14 shadow-lg shadow-rose/10 ring-1 ring-rose/10 sm:px-12 sm:py-20">
-          <Image src={cta.image} alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="kenburns -z-20 object-cover object-right" />
-          {/* cream fade keeps the dark headline readable over the orchid */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#fbf6ef] via-[#fbf6ef]/85 to-[#fbf6ef]/50 sm:via-[#fbf6ef]/70 sm:to-transparent" aria-hidden />
-          <h2 className="max-w-xl text-3xl font-bold sm:text-4xl lg:text-5xl">
-            {cta.title} <span className="text-rose">{cta.accent}</span>
-          </h2>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href={cta.primary.href}>{cta.primary.label}</Button>
-            <Button href={cta.secondary.href} variant="light">{cta.secondary.label}</Button>
+        <div data-reveal="zoom" className="grid overflow-hidden rounded-[2rem] bg-plum shadow-2xl shadow-plum/20 md:grid-cols-[1.3fr_1fr]">
+          <div className="px-6 py-12 sm:px-12 sm:py-16">
+            <h2 className="max-w-xl text-3xl font-bold !text-white sm:text-4xl lg:text-5xl">
+              {cta.title} <span className="text-rose">{cta.accent}</span>
+            </h2>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={cta.primary.href}>{cta.primary.label}</Button>
+              <Button href={cta.secondary.href} variant="light">{cta.secondary.label}</Button>
+            </div>
+          </div>
+          <div className="relative min-h-56">
+            <Image src={cta.image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="kenburns object-cover" />
           </div>
         </div>
       </Container>

@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #faf6f0;
-  --color-sand: #f1e8dc;
-  --color-travertine: #e8dccb;
-  --color-gold: #b99a65;
-  --color-rose: #c98b84;
-  --color-rose-deep: #b06f69;
-  --color-rose-soft: #f4e3df;
-  --color-plum: #231a22;
-  --color-ink: #3d3239;
-  --color-sage: #6f8a62;
+  --color-cream: #ffffff;
+  --color-mist: #f4f9f9;
+  --color-sand: #e8f3f2;
+  --color-travertine: #d5eae8;
+  --color-gold: #7dbab4;
+  --color-rose: #f0705c;
+  --color-rose-deep: #c2412f;
+  --color-rose-soft: #fdece9;
+  --color-plum: #0b3b44;
+  --color-ink: #36494f;
+  --color-sage: #4f8f78;
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --font-serif: var(--font-jakarta);
 }
 
 html {
@@ -26,9 +27,9 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   color: var(--color-plum);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 /* arch shapes used across the design */
@@ -53,8 +54,8 @@ h1, h2, h3, h4 {
 
 .travertine {
   background:
-    repeating-linear-gradient(0deg, rgba(190, 165, 130, 0.07) 0 1px, transparent 1px 38px),
-    linear-gradient(135deg, #fbf7f0 0%, #efe4d3 100%);
+    radial-gradient(60% 80% at 100% 0%, #d5eae8 0%, transparent 70%),
+    var(--color-mist);
 }
 
 @keyframes float {

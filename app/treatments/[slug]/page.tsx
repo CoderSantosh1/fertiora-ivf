@@ -29,12 +29,12 @@ export default async function Page({ params }: PageProps<"/treatments/[slug]">) 
 
   return (
     <>
-      <PageHero image={page.bannerImage} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
+      <PageHero image={item.image} imageAlt={item.title} eyebrow={page.eyebrow} title={item.shortTitle} text={item.tagline} breadcrumbs={[{ label: page.breadcrumb }, { label: item.shortTitle }]} />
 
       {/* bento: one big photo, highlights around it */}
-      <section className="bg-[#faf7f1] py-14 sm:py-20">
+      <section className="bg-mist py-14 sm:py-20">
         <Container className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-          <div data-reveal="arch" className="relative min-h-80 overflow-hidden rounded-t-full rounded-b-3xl sm:col-span-2 lg:row-span-2 lg:min-h-[30rem]">
+          <div data-reveal="arch" className="relative min-h-80 overflow-hidden rounded-3xl sm:col-span-2 lg:row-span-2 lg:min-h-[30rem]">
             <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="kenburns object-cover" />
           </div>
           {item.highlights.map((h, i) => (
@@ -57,14 +57,14 @@ export default async function Page({ params }: PageProps<"/treatments/[slug]">) 
         </Container>
       </section>
 
-      <section className="bg-[#faf7f1] py-14 sm:py-20">
+      <section className="bg-mist py-14 sm:py-20">
         <Container>
           <SectionHeading center {...page.steps} />
           <ol className="relative mt-10 flex flex-col gap-8 sm:flex-row sm:justify-between">
             <span aria-hidden className="absolute inset-x-[10%] top-8 hidden h-px bg-gold/50 sm:block" />
             {item.steps.map((s, i) => (
               <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className="relative flex-1 text-center">
-                <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold/60 bg-[#faf7f1] font-serif text-xl text-rose">0{i + 1}</span>
+                <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold/60 bg-mist font-serif text-xl text-rose">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-bold">{s.title}</h3>
               </li>
             ))}

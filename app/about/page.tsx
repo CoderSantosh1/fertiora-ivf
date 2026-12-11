@@ -15,16 +15,16 @@ export default function About() {
     <>
       <PageHero {...page.PageBanner} />
 
-      <section className="relative overflow-hidden bg-[#faf7f1]">
+      <section className="relative overflow-hidden bg-mist">
         <div data-reveal="left" className="relative aspect-[1070/1125] w-full lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[52%]">
-          <Image src={Story.image} alt={Story.imageAlt} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-right" />
+          <Image src={Story.image} alt={Story.imageAlt} fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-[20%_center]" />
         </div>
         <Container className="relative flex items-center py-14 lg:min-h-[40rem] lg:justify-end">
           <div data-reveal="right" className="lg:w-[42%]">
             <SectionHeading title={Story.title} accent={Story.accent} text={Story.text} />
             <dl className="mt-8 grid grid-cols-3 gap-3 text-center">
               {Story.stats.map(({ value, label }) => (
-                <div key={label} className="rounded-t-full rounded-b-2xl border border-gold/60 px-1 pb-4 pt-8">
+                <div key={label} className="rounded-3xl border border-gold/60 px-1 pb-4 pt-8">
                   <dt className="font-serif text-2xl font-bold text-rose-deep sm:text-3xl"><CountUp value={value} /></dt>
                   <dd className="text-xs uppercase tracking-wider text-ink/60">{label}</dd>
                 </div>

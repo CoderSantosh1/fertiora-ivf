@@ -63,3 +63,32 @@ Free Unsplash photos, images.unsplash.com ids:
 - treatments.webp: photo-1614308460927-5024ba2e1dcb
 - services.webp: photo-1758273241078-8eec353836be
 - footer.webp: photo-1687579520868-b22b33ca8fa5
+
+## IVF photos (public/images/ivf)
+Free photos from pexels.com (Pexels licence), photo ids:
+- ivf.webp: https://www.pexels.com/photo/3735786/
+- iui.webp: https://www.pexels.com/photo/7089041/
+- icsi.webp: https://www.pexels.com/photo/9243751/
+- egg-freezing.webp: https://www.pexels.com/photo/6285355/
+- embryo-freezing.webp: https://www.pexels.com/photo/6208933/
+- assessment.webp: https://www.pexels.com/photo/8460231/
+- blood-test.webp: https://www.pexels.com/photo/6285344/
+- consultation.webp: https://www.pexels.com/photo/7578797/
+- donor.webp: https://www.pexels.com/photo/29718668/
+- planning.webp: https://www.pexels.com/photo/6129444/
+- stimulation-belly.webp (cropped): https://www.pexels.com/photo/7653660/
+- retrieval.webp: https://www.pexels.com/photo/7108391/
+- transfer.webp: https://www.pexels.com/photo/7108420/
+- pregnancy-test.webp: https://www.pexels.com/photo/6463124/
+- microscope.webp: https://www.pexels.com/photo/9574397/
+- couple.webp: https://www.pexels.com/photo/38866834/
+- explain.webp: https://www.pexels.com/photo/7580254/
+- first-cycle.webp: https://www.pexels.com/photo/39192383/
+- male-fertility.webp: https://www.pexels.com/photo/8533045/
+- baby-hand.webp: https://www.pexels.com/photo/3976431/
+- clinic-reception.webp: https://www.pexels.com/photo/19893586/
+- clinic-waiting.webp: https://www.pexels.com/photo/6129107/
+- clinic-room.webp: https://www.pexels.com/photo/8460095/
+- healthy-meal.webp: https://www.pexels.com/photo/7005226/
+- story-mother-child.webp: https://www.pexels.com/photo/8698024/
+- story-mother-baby.webp: https://www.pexels.com/photo/6624247/

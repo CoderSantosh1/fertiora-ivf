@@ -12,13 +12,13 @@ export default function SuccessRates() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <section className="bg-[#faf7f1] py-14 sm:py-24">
+      <section className="bg-mist py-14 sm:py-24">
         <Container>
           <ul className="flex flex-wrap justify-center gap-6 sm:gap-8">
             {shared.successRates.map((r, i) => (
               <li key={r.age} data-reveal="zoom" style={{ "--d": `${i * 130}ms` } as React.CSSProperties} className="w-36 text-center sm:w-48">
                 <div className="lift grid aspect-square place-items-center rounded-full p-3 shadow-lg shadow-rose/10" style={{ background: `conic-gradient(var(--color-rose) ${r.rate}%, var(--color-rose-soft) 0)` }}>
-                  <div className="grid h-full w-full place-items-center rounded-full bg-[#faf7f1]">
+                  <div className="grid h-full w-full place-items-center rounded-full bg-mist">
                     <span className="font-serif text-3xl font-bold text-plum sm:text-5xl">{r.rate}%</span>
                   </div>
                 </div>
@@ -26,7 +26,7 @@ export default function SuccessRates() {
               </li>
             ))}
           </ul>
-          <div data-reveal="arch" className="relative mt-14 h-64 overflow-hidden rounded-t-[999px] rounded-b-3xl sm:h-96">
+          <div data-reveal="arch" className="relative mt-14 h-64 overflow-hidden rounded-3xl sm:h-96">
             <Image src={page.image} alt={page.imageAlt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
           </div>
           <p className="mt-5 text-center text-xs text-ink/60">{page.disclaimer}</p>

@@ -25,7 +25,7 @@ export default async function Legal({ params }: PageProps<"/legal/[slug]">) {
 
   return (
     <>
-      <PageHero variant="center" image={bannerImage} eyebrow={common.Header.logoText} title={page.title} breadcrumbs={[{ label: page.title }]} />
+      <PageHero image={bannerImage} eyebrow={common.Header.logoText} title={page.title} breadcrumbs={[{ label: page.title }]} />
       <section className="py-12 sm:py-20">
         <Container className="max-w-3xl">
           <div className="space-y-5 text-base leading-8 text-ink/85">

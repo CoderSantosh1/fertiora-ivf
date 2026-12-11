@@ -1,14 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import Stories from "@/components/Stories";
 import CountUp from "@/components/CountUp";
-import { Button, Container, CTA, Eyebrow, PhotoCard, SectionHeading } from "@/components/ui";
+import { Button, Container, CTA, Eyebrow, PhotoTile, SectionHeading } from "@/components/ui";
 import { common, pages, shared } from "@/data";
-
-const sparkles = [
-  ["46%", "62%", 8, "0ms"], ["62%", "18%", 5, "900ms"], ["88%", "24%", 10, "1600ms"],
-  ["94%", "58%", 6, "2400ms"], ["72%", "80%", 7, "500ms"], ["28%", "14%", 5, "2000ms"],
-] as const;
 
 export default function Home() {
   const { Hero, About, Treatments, Stats, Process, Services, Testimonials, Blog } = pages.home;
@@ -18,184 +14,124 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#f6eee1] bg-[linear-gradient(0deg,rgba(190,165,130,0.07)_0_1px,transparent_1px)] bg-[length:100%_40px]">
-        {/* soft light on the left wall */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,255,255,0.75),transparent_60%)]" aria-hidden />
-        {/* floating gold light */}
-        {sparkles.map(([left, top, size, delay]) => (
-          <span key={`${left}-${top}`} aria-hidden className="twinkle pointer-events-none absolute z-20 rounded-full bg-gold/70 blur-[1px]" style={{ left, top, width: size, height: size, "--d": delay } as React.CSSProperties} />
-        ))}
-        {/* orchid + travertine bench, bottom-left */}
-        <div
-          className="pointer-events-none absolute bottom-0 left-0 hidden h-[34%] w-[34%] max-w-[26rem] lg:block"
-          style={{ WebkitMaskImage: "linear-gradient(to right,#000 55%,transparent),linear-gradient(to top,#000 60%,transparent)", WebkitMaskComposite: "source-in", maskImage: "linear-gradient(to right,#000 55%,transparent),linear-gradient(to top,#000 60%,transparent)", maskComposite: "intersect" }}
-          aria-hidden
-        >
-          <Image src={Hero.decorImage} alt="" fill sizes="26rem" className="sway object-cover object-bottom-left" />
-        </div>
-
-        <Container className="relative z-10 flex items-center py-12 sm:py-16 lg:min-h-[calc(100vw*0.56)] lg:max-h-[52rem] lg:min-h-[40rem] lg:py-20">
-          <div className="lg:w-[42%]">
-            <h1 className="text-6xl font-bold leading-[1.02] sm:text-7xl lg:text-7xl xl:text-8xl">
-              {Hero.titleLines.map((line, i) => (
-                <span key={line} style={{ "--d": `${i * 160}ms` } as React.CSSProperties} className="rise block">{line}</span>
-              ))}
-              <span style={{ "--d": "360ms" } as React.CSSProperties} className="rise block text-rose">{Hero.accent}</span>
-            </h1>
-            <p style={{ "--d": "560ms" } as React.CSSProperties} className="rise mt-7 max-w-md text-base leading-relaxed text-ink/80 sm:text-lg">
-              {Hero.text}
-            </p>
-            <div style={{ "--d": "720ms" } as React.CSSProperties} className="rise mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href={Hero.primary.href}>{Hero.primary.label}</Button>
-              <Button href={Hero.secondary.href} variant="outline">{Hero.secondary.label}</Button>
-            </div>
-          </div>
-        </Container>
-
-        {/* scene: reeded glass, courtyard, couple and newborn */}
-        <div
-          className="fade-in relative aspect-[1300/1125] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[66%]"
-          style={{ WebkitMaskImage: "linear-gradient(to right,transparent,#000 14%)", maskImage: "linear-gradient(to right,transparent,#000 14%)" }}
-        >
-          <Image src={Hero.image} alt={Hero.imageAlt} fill priority sizes="(min-width: 1024px) 66vw, 100vw" className="kenburns object-cover object-left" />
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section className="relative overflow-hidden bg-[#faf7f1]">
-        <div
-          data-reveal="left"
-          className="relative aspect-[1070/1125] w-full lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[54%]"
-          style={{ WebkitMaskImage: "linear-gradient(to right,#000 92%,transparent)", maskImage: "linear-gradient(to right,#000 92%,transparent)" }}
-        >
-          <Image src={About.image} alt={About.imageAlt} fill sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-right" />
-        </div>
-        <Container className="relative flex min-h-[40rem] items-center py-14 sm:py-20 lg:min-h-[calc(100vw*0.5625)] lg:max-h-[52rem] lg:justify-end">
-          <div data-reveal="right" className="lg:w-[42%]">
-            <Eyebrow>{About.eyebrow}</Eyebrow>
-            <h2 className="text-4xl font-bold leading-[1.1] sm:text-5xl xl:text-6xl">
-              {About.title}
-              <br />
-              <span className="text-rose">{About.accent}</span>
-            </h2>
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-ink/85 sm:text-lg">
-              {About.text}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              {About.badges.map((badge) => (
-                <span key={badge.label} className="inline-flex items-center gap-3 rounded-xl border border-rose/50 px-5 py-3.5 text-sm font-medium text-plum">
-                  <svg viewBox="0 0 32 32" className="h-7 w-7 text-rose-deep" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d={common.Icons.badges[badge.icon]} />
-                  </svg>
-                  {badge.label}
-                </span>
-              ))}
-            </div>
-            <div className="mt-8"><Button href={About.button.href}>{About.button.label} →</Button></div>
-          </div>
-        </Container>
-      </section>
-
-      {/* TREATMENTS */}
-      <section className="bg-sand/60 py-14 sm:py-24">
-        <Container>
-          <SectionHeading center {...Treatments} />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 sm:grid-cols-3 xl:grid-cols-5">
-            {treatments.map((t, i) => (
-              <PhotoCard index={i} key={t.slug} href={`/treatments/${t.slug}`} src={t.image} title={t.shortTitle} sub={t.tagline} />
-            ))}
-          </div>
-        </Container>
-      </section>
+      <PageHero {...Hero} />
 
       {/* STATS */}
-      <section className="py-12 sm:py-16">
+      <section className="bg-plum py-10 text-white">
         <Container>
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-8 text-center sm:gap-8 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-y-8 text-center lg:grid-cols-4 lg:divide-x lg:divide-white/15">
             {Stats.items.map(({ value, label }, i) => (
               <div key={label} data-reveal="zoom" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
-                <dt className="font-serif text-3xl font-bold text-rose sm:text-5xl"><CountUp value={value} /></dt>
-                <dd className="mt-2 text-sm text-ink/70">{label}</dd>
+                <dt className="text-3xl font-extrabold text-rose sm:text-5xl"><CountUp value={value} /></dt>
+                <dd className="mt-2 text-sm text-white/80">{label}</dd>
               </div>
             ))}
           </dl>
         </Container>
       </section>
 
+      {/* ABOUT */}
+      <section className="py-14 sm:py-24">
+        <Container className="grid items-center gap-14 lg:grid-cols-2">
+          <div data-reveal="left" className="relative pb-10 pr-6 sm:pr-16">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+              <Image src={About.image} alt={About.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            </div>
+            <div className="absolute bottom-0 right-0 aspect-square w-2/5 overflow-hidden rounded-[2rem] border-8 border-white shadow-xl">
+              <Image src={About.inset} alt="" fill sizes="18rem" className="object-cover" />
+            </div>
+          </div>
+          <div data-reveal="right">
+            <Eyebrow>{About.eyebrow}</Eyebrow>
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+              {About.title} <span className="text-rose">{About.accent}</span>
+            </h2>
+            <p className="mt-6 max-w-lg text-base leading-relaxed sm:text-lg">{About.text}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {About.badges.map((badge) => (
+                <div key={badge.label} className="lift flex items-center gap-4 rounded-2xl bg-mist p-5 font-semibold text-plum">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-rose-deep shadow-sm">
+                    <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d={common.Icons.badges[badge.icon]} />
+                    </svg>
+                  </span>
+                  {badge.label}
+                </div>
+              ))}
+            </div>
+            <div className="mt-9"><Button href={About.button.href}>{About.button.label} →</Button></div>
+          </div>
+        </Container>
+      </section>
+
+      {/* TREATMENTS: one large tile and four small */}
+      <section className="bg-mist py-14 sm:py-24">
+        <Container>
+          <SectionHeading center {...Treatments} />
+          <div className="mt-10 grid auto-rows-[14rem] gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {treatments.map((t, i) => (
+              <div key={t.slug} data-reveal="zoom" style={{ "--d": `${i * 100}ms` } as React.CSSProperties} className={i ? "" : "sm:col-span-2 lg:row-span-2"}>
+                <PhotoTile href={`/treatments/${t.slug}`} image={t.image} alt={t.title} className="h-full">
+                  <h3 className={`font-bold !text-white ${i ? "text-xl" : "text-3xl"}`}>{t.shortTitle} →</h3>
+                  <p className="mt-1 text-sm text-white/85">{t.tagline}</p>
+                </PhotoTile>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* PROCESS */}
-      <section className="overflow-hidden bg-[#faf7f1] py-16 sm:py-24">
+      <section className="py-14 sm:py-24">
         <Container>
           <SectionHeading center {...Process} />
-          <div className="relative mt-12">
-            {/* gold arc that links the four steps */}
-            <svg viewBox="0 0 1200 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-12 hidden h-48 w-full text-gold/60 lg:block" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-              <path d="M0 120 C 100 -20, 200 -20, 300 100 S 500 220, 600 100 S 800 -20, 900 100 S 1100 220, 1200 80" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <ol className="relative grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {Process.steps.map((s, i) => (
-                <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties} className={`text-center ${i % 2 ? "lg:mt-12" : ""}`}>
-                  <div className="lift mx-auto max-w-64 rounded-t-full rounded-b-2xl border border-gold/60 bg-[#faf7f1] p-1.5">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-xl">
-                      <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
-                    </div>
+          <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {Process.steps.map((s, i) => (
+              <li key={s.title} data-reveal style={{ "--d": `${i * 150}ms` } as React.CSSProperties}>
+                <article className="lift h-full overflow-hidden rounded-3xl border border-gold/30 bg-white shadow-sm">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw" className="object-cover" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold">
-                    <span className="text-rose">0{i + 1}</span> - {s.title}
-                  </h3>
-                  <p className="mx-auto mt-2 max-w-60 text-sm leading-relaxed text-ink/75">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+                  <div className="p-6">
+                    <span className="inline-grid h-11 w-11 place-items-center rounded-xl bg-rose-soft font-extrabold text-rose-deep">0{i + 1}</span>
+                    <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed">{s.text}</p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
           <div className="mt-12 text-center"><Button href={Process.button.href} variant="outline">{Process.button.label} →</Button></div>
         </Container>
       </section>
 
       {/* SERVICES */}
-      <section className="relative overflow-hidden bg-[#faf7f1] lg:grid lg:grid-cols-[47.5%_1fr]">
-        <div className="bg-[#f4efe5] px-5 py-10 sm:px-10 sm:py-16 lg:flex lg:items-center lg:justify-center">
-          <div data-reveal="arch" className="relative mx-auto aspect-[774/916] w-full max-w-xl overflow-hidden rounded-t-full">
-            <Image src={Services.image} alt={Services.imageAlt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="kenburns object-cover" />
-          </div>
-        </div>
-
-        {/* soft leaf shadow, top right */}
-        <svg viewBox="0 0 200 200" className="sway pointer-events-none absolute -right-6 -top-8 h-72 w-72 text-ink/[0.07] blur-[3px]" fill="currentColor" aria-hidden>
-          <path d="M196 8C150 40 105 85 70 160l5 3C112 92 155 50 199 14Z" />
-          {[[160, 40, -75], [135, 62, -80], [112, 90, -85], [93, 120, -90], [170, 52, 15], [146, 80, 20], [124, 108, 25], [106, 138, 30]].map(([x, y, r]) => (
-            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="34" ry="8" transform={`rotate(${r} ${x} ${y}) translate(-30 0)`} />
-          ))}
-        </svg>
-
-        <div className="relative flex flex-col justify-center px-5 py-14 sm:px-10 lg:px-16 lg:py-20">
-          <div className="w-full max-w-3xl">
+      <section className="travertine py-14 sm:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14">
+          <div>
             <SectionHeading eyebrow={Services.eyebrow} title={Services.title} accent={Services.accent} />
-            <ul className="mt-9">
-              {Services.rows.map((row, i) => {
-                const service = services.find((s) => s.slug === row.slug)!;
-                const delay = { "--d": `${i * 140}ms` } as React.CSSProperties;
-                return (
-                  <li key={row.slug}>
-                    <span aria-hidden className="grow-bar block h-px bg-gold/40" style={delay} />
-                    <div data-reveal="right" style={delay}>
-                      <Link href={`/services/${row.slug}`} className="group flex items-center gap-4 rounded-2xl py-5 transition-all duration-300 hover:bg-white hover:px-4 hover:shadow-lg hover:shadow-rose/10 sm:gap-7">
-                        <span className="w-9 shrink-0 font-serif text-2xl font-bold text-rose transition group-hover:scale-110 sm:w-11 sm:text-3xl">0{i + 1}</span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-serif text-xl font-bold text-plum transition group-hover:text-rose-deep sm:text-3xl">{service.shortTitle}</span>
-                          <span className="mt-1 block text-sm text-ink/80 sm:text-base">{row.text}</span>
-                        </span>
-                        <span aria-hidden className="hidden text-xl text-rose-deep opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:opacity-100 sm:block">→</span>
-                        <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-1 ring-rose/20 transition duration-300 group-hover:ring-4 group-hover:ring-rose/50 sm:h-24 sm:w-24">
-                          <Image src={row.image} alt="" fill sizes="6rem" className="object-cover transition duration-500 group-hover:scale-110" />
-                        </span>
-                      </Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <div data-reveal="zoom" className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-plum/15">
+              <Image src={Services.image} alt={Services.imageAlt} fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover object-[center_45%]" />
+            </div>
           </div>
-        </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {Services.rows.map((row, i) => {
+              const service = services.find((s) => s.slug === row.slug)!;
+              return (
+                <li key={row.slug} data-reveal style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
+                  <Link href={`/services/${row.slug}`} className="lift group flex h-full flex-col rounded-3xl bg-white p-7 shadow-sm">
+                    <span className="relative h-20 w-20 overflow-hidden rounded-2xl">
+                      <Image src={row.image} alt="" fill sizes="5rem" className="object-cover transition duration-500 group-hover:scale-110" />
+                    </span>
+                    <h3 className="mt-5 text-xl font-bold">{service.shortTitle}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed">{row.text}</p>
+                    <span aria-hidden className="mt-4 text-lg font-bold text-rose-deep transition group-hover:translate-x-2">→</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
       </section>
 
       {/* TESTIMONIALS */}
@@ -207,7 +143,7 @@ export default function Home() {
       </section>
 
       {/* BLOG */}
-      <section className="bg-[#faf7f1] pt-14 sm:pt-24">
+      <section className="bg-mist pt-14 sm:pt-24">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow={Blog.eyebrow} title={Blog.title} accent={Blog.accent} />
