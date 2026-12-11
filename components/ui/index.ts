@@ -7,3 +7,4 @@ export { PhotoTile } from "./PhotoTile";
 export { PhotoCard } from "./PhotoCard";
 export { CTA } from "./CTA";
 export { Rating } from "./Rating";
+export { Lightbox } from "./Lightbox";

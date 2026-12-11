@@ -12,7 +12,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero {...page.PageBanner} />
-      <Gallery heading={false} />
+      <Gallery {...pages.home.Gallery} heading={false} />
       <CTA />
     </>
   );

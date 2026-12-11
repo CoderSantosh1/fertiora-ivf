@@ -931,6 +931,10 @@
           {
             "image": "/images/figma/footer-newborn.webp",
             "label": "First hello"
+          },
+          {
+            "image": "/images/figma/step-stimulation.webp",
+            "label": "Ultrasound suite"
           }
         ],
         "tour": {

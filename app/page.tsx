@@ -16,7 +16,7 @@ export default function Home() {
       <Stats />
       <About />
       <Treatments />
-      <Gallery />
+      <Gallery {...pages.home.Gallery} />
       <Services {...pages.home.Services} />
       <Testimonials />
       <LatestPosts />
