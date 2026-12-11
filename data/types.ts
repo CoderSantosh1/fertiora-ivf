@@ -17,10 +17,6 @@ export type PageBanner = {
   image: string;
   imageAlt?: string;
   imagePosition?: string;
-  primary?: Link;
-  secondary?: Link;
-  hideButton?: boolean;
-  floats?: Stat[];
   eyebrow: string;
   title: string;
   accent?: string;
@@ -52,7 +48,6 @@ export type FooterData = {
 };
 
 export type CommonData = {
-  heroSecondary: Link;
   Metadata: { title: string; titleTemplate: string; description: string; language: string };
   Labels: { breadcrumbHome: string; breadcrumbAria: string; ratingAria: string };
   Icons: { address: string; phone: string; hours: string; email: string; check: string; star: string; badges: Record<string, string>; social: Record<string, string> };

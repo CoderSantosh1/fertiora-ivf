@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #ffffff;
-  --color-mist: #f4f9f9;
-  --color-sand: #e8f3f2;
-  --color-travertine: #d5eae8;
-  --color-gold: #7dbab4;
-  --color-rose: #f0705c;
-  --color-rose-deep: #c2412f;
-  --color-rose-soft: #fdece9;
-  --color-plum: #0b3b44;
-  --color-ink: #36494f;
-  --color-sage: #4f8f78;
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-jakarta);
+  --color-cream: #faf7f2;
+  --color-mist: #faf7f2;
+  --color-sand: #f3ece2;
+  --color-travertine: #e8dccb;
+  --color-gold: #c9ac85;
+  --color-rose: #d4918b;
+  --color-rose-deep: #b06b66;
+  --color-rose-soft: #f6e5e2;
+  --color-plum: #2c1a28;
+  --color-ink: #41343d;
+  --color-sage: #6f8a62;
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-playfair);
 }
 
 html {
@@ -23,13 +23,13 @@ html {
 body {
   background: var(--color-cream);
   color: var(--color-ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-playfair), Georgia, serif;
   color: var(--color-plum);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 /* arch shapes used across the design */
@@ -54,7 +54,7 @@ h1, h2, h3, h4 {
 
 .travertine {
   background:
-    radial-gradient(60% 80% at 100% 0%, #d5eae8 0%, transparent 70%),
+    radial-gradient(60% 80% at 100% 0%, var(--color-sand) 0%, transparent 70%),
     var(--color-mist);
 }
 

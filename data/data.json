@@ -271,10 +271,6 @@
         "linkedin": "M4 9h3.500v11H4V9Zm1.750-5.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.300v1.500c.6-1 1.800-1.800 3.500-1.800 2.700 0 3.700 1.700 3.700 4.600V20H17v-6c0-1.300-.2-2.400-1.700-2.400s-1.800 1.100-1.800 2.500V20H10V9Z",
         "youtube": "M5 6h14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm5 3v6l5.500-3L10 9Z"
       }
-    },
-    "heroSecondary": {
-      "label": "View Success Rates",
-      "href": "/resources/success-rates"
     }
   },
   "shared": {
@@ -909,28 +905,10 @@
         "eyebrow": "Fertiora Fertility • Advanced Care",
         "title": "Advanced IVF",
         "accent": "Solutions Today",
-        "text": "Combining advanced reproductive science with compassionate, personalised care to help you build the family of your dreams.",
-        "image": "/images/home/hero-ivf.webp",
+        "text": "25 years of science and care under one roof.",
+        "image": "/images/home/hero-sofa.webp",
         "imageAlt": "A man serving milk and fruit to his pregnant partner on a sofa",
-        "imagePosition": "center",
-        "primary": {
-          "label": "Book Consultation",
-          "href": "/book-consultation"
-        },
-        "secondary": {
-          "label": "View Success Rates",
-          "href": "/resources/success-rates"
-        },
-        "floats": [
-          {
-            "value": "68%",
-            "label": "Success under 35"
-          },
-          {
-            "value": "25+",
-            "label": "Years of care"
-          }
-        ]
+        "imagePosition": "60% 30%"
       },
       "About": {
         "eyebrow": "About Fertiora",
@@ -1248,11 +1226,7 @@
             "label": "Success Rates"
           }
         ],
-        "text": "Honest numbers, by age group.",
-        "secondary": {
-          "label": "The IVF Process",
-          "href": "/resources/ivf-process"
-        }
+        "text": "Honest numbers, by age group."
       },
       "image": "/images/testimonials/t3.webp",
       "imageAlt": "A father carrying his smiling child on his shoulders",
@@ -1314,7 +1288,6 @@
             "label": "Contact Us"
           }
         ],
-        "hideButton": true,
         "text": "Questions? Our care team is happy to help."
       },
       "image": "/images/ivf/consultation.webp",

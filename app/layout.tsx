@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import Animations from "@/components/Animations";
 import { common } from "@/data";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"] });
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={common.Metadata.language} className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang={common.Metadata.language} className={`${playfair.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col antialiased overflow-x-hidden">
         <Header {...common.Header} />
         <main className="flex-1 overflow-x-clip">{children}</main>
