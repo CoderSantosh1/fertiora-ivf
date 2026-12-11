@@ -5,7 +5,7 @@ import { common, pages, shared } from "@/data";
 export default function Locations() {
   const page = pages.contact;
   return (
-    <section id="locations" className="scroll-mt-24 bg-sand/60 py-14 sm:py-24">
+    <section id="locations" className="scroll-mt-24 bg-sand py-14 sm:py-24">
       <Container>
         <SectionHeading center title={page.Locations.title} accent={page.Locations.accent} />
         <div className="mt-10 grid gap-6 md:grid-cols-3">

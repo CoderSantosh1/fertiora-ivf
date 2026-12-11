@@ -1,20 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
+export default function Logo({ text, tagline, homeLabel }: { text: string; tagline: string; homeLabel?: string }) {
   return (
-    <svg viewBox="0 0 48 56" fill="none" className={className} aria-hidden>
-      <path d="M24 2C11 2 3 14 3 28c0 14 9 26 21 26s21-12 21-26C45 14 37 2 24 2Z" stroke="#c2412f" strokeWidth="2" />
-      <circle cx="24" cy="18" r="5" stroke="#c2412f" strokeWidth="2" />
-      <path d="M24 24v14M24 38c-8 0-13-4-14-12 8 0 13 4 14 12ZM24 38c8 0 13-4 14-12-8 0-13 4-14 12Z" stroke="#c2412f" strokeWidth="2" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export default function Logo({ text, homeLabel, light = false }: { text: string; homeLabel?: string; light?: boolean }) {
-  return (
-    <Link href="/" className="flex items-center gap-3" aria-label={homeLabel ? `${text} ${homeLabel}` : text}>
-      <LogoMark className="h-10 w-9" />
-      <span className={`font-serif text-3xl ${light ? "text-white" : "text-plum"}`}>{text}</span>
+    <Link href="/" className="inline-flex items-center gap-3" aria-label={homeLabel ? `${text} ${homeLabel}` : text}>
+      <Image src="/images/figma/logo-mark.svg" alt="" width={52} height={52} className="h-11 w-11 shrink-0 xl:h-[52px] xl:w-[52px]" />
+      <span className="flex flex-col whitespace-nowrap">
+        <span className="font-serif text-2xl font-bold leading-8 text-plum xl:text-[28px]">{text}</span>
+        <span className="text-[10px] font-semibold uppercase leading-[14px] tracking-[0.18em] text-rose-deep">{tagline}</span>
+      </span>
     </Link>
   );
 }

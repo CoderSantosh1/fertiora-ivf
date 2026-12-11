@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { ContactFormData } from "@/data/types";
 
-const field = "w-full rounded-xl border border-rose/30 bg-white px-4 py-3 text-sm outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/20";
+const field = "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/20";
 
 export default function ContactForm({ labels, interests, submit, success }: ContactFormData) {
   const [sent, setSent] = useState(false);

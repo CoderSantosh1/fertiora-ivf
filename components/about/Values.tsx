@@ -4,7 +4,7 @@ import { pages } from "@/data";
 export default function Values() {
   const { Values: values } = pages.about;
   return (
-    <section className="bg-sand/60 py-14 sm:py-24">
+    <section className="bg-sand py-14 sm:py-24">
       <Container>
         <SectionHeading center title={values.title} accent={values.accent} />
         <div className="mt-10 grid gap-5 md:grid-cols-3">

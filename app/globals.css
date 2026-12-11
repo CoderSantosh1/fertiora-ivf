@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #faf7f2;
-  --color-mist: #faf7f2;
-  --color-sand: #f3ece2;
+  --color-cream: #faf6f2;
+  --color-mist: #faf6f2;
+  --color-sand: #f3e7df;
   --color-travertine: #e8dccb;
   --color-gold: #c9ac85;
+  --color-line: #eedfd9;
   --color-rose: #d4918b;
-  --color-rose-deep: #b06b66;
-  --color-rose-soft: #f6e5e2;
-  --color-plum: #2c1a28;
-  --color-ink: #41343d;
+  --color-rose-deep: #b0706a;
+  --color-rose-soft: #f7e4e0;
+  --color-blush: #fad1c9;
+  --color-plum: #2b1a29;
+  --color-ink: #5e5259;
   --color-sage: #6f8a62;
+  --shadow-soft: 0 14px 36px 0 #b0706a2e;
   --font-sans: var(--font-jakarta);
   --font-serif: var(--font-playfair);
 }
@@ -79,6 +82,8 @@ h1, h2, h3, h4 {
     .grow-bar { scale: 0 1; }
   }
   .grow-bar { transform-origin: left; }
+  @media (scripting: enabled) { .grow-line { scale: 1 0; } }
+  .grow-line { transform-origin: top; }
 
   .rise { animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
   .fade-in { animation: fade-in 1.2s ease var(--d, 0ms) both; }

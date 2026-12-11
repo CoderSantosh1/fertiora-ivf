@@ -3,7 +3,7 @@ import { shared } from "@/data";
 
 export default function TestimonialMosaic() {
   return (
-    <section className="bg-plum py-14 sm:py-24">
+    <section className="bg-sand py-14 sm:py-24">
       <Container className="columns-1 gap-6 sm:columns-2 lg:columns-3">
         {shared.testimonials.map((t, i) => (
           <figure key={t.name} data-reveal="zoom" style={{ "--d": `${(i % 3) * 130}ms` } as React.CSSProperties} className="mb-6 break-inside-avoid">

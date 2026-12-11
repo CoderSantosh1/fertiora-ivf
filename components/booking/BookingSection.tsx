@@ -9,7 +9,7 @@ export default function BookingSection() {
       <Container className="max-w-3xl">
         <ol className="mb-8 grid gap-4 sm:grid-cols-3">
           {page.steps.map((s, i) => (
-            <li key={s} data-reveal style={{ "--d": `${i * 130}ms` } as React.CSSProperties} className="flex items-center gap-4 border-t border-gold/40 pt-4">
+            <li key={s} data-reveal style={{ "--d": `${i * 130}ms` } as React.CSSProperties} className="flex items-center gap-4 border-t border-line pt-4">
               <span className="font-serif text-2xl font-bold text-rose">0{i + 1}</span>
               <span className="font-serif font-semibold text-plum">{s}</span>
             </li>

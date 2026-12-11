@@ -22,11 +22,14 @@ export type PageBanner = {
   accent?: string;
   text?: string;
   breadcrumbs?: { label: string; href?: string }[];
+  /** the taller home page banner */
+  tall?: boolean;
 };
 
 /* ---------- common (used on every page) ---------- */
 export type HeaderData = {
   logoText: string;
+  tagline: string;
   navigation: NavItem[];
   cta: Link;
   labels: { mainNav: string; openMenu: string; closeMenu: string; logoHome: string };
@@ -53,7 +56,7 @@ export type CommonData = {
   Icons: { address: string; phone: string; hours: string; email: string; check: string; star: string; badges: Record<string, string>; social: Record<string, string> };
   Header: HeaderData;
   Footer: FooterData;
-  CtaBanner: { image: string; title: string; accent: string; primary: Link; secondary: Link };
+  CtaBanner: { eyebrow: string; text: string; image: string; title: string; accent: string; primary: Link; secondary: Link };
   NotFound: { code: string; title: string; image: string; button: Link };
 };
 
@@ -73,7 +76,7 @@ export type Detail = {
 
 export type Doctor = { name: string; role: string; years: string; bio: string; image: string };
 export type Location = { city: string; address: string; phone: string; hours: string; flagship: boolean; image: string };
-export type Testimonial = { name: string; text: string; note: string; treatment: string; image: string; rating: number };
+export type Testimonial = { name: string; text: string; note: string; treatment: string; image: string; avatar?: string; rating: number };
 export type Post = {
   slug: string;
   title: string;
@@ -135,9 +138,8 @@ export type PagesData = {
     About: Heading & Picture & { inset: string; text: string; badges: { icon: string; label: string }[]; button: Link };
     Treatments: Heading;
     Stats: { items: Stat[] };
-    Process: Heading & { button: Link; steps: (Step & { image: string })[] };
-    Services: Heading & Picture & { rows: { slug: string; text: string; image: string }[] };
-    Testimonials: Heading & { text: string; button: Link; previous: string; next: string; goTo: string };
+    Process: Heading & Picture & { text: string; chip: { title: string; text: string }; button: Link; steps: (Step & { image: string })[] };
+    Testimonials: Heading & { score: string; caption: string; previous: string; next: string };
     Blog: Heading & { button: Link; readMore: string; limit: number };
   };
   about: BannerPage & {

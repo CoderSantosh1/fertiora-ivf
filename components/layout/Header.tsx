@@ -14,11 +14,10 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-export default function Header({ logoText, navigation, cta, labels }: HeaderData) {
+export default function Header({ logoText, tagline, navigation, cta, labels }: HeaderData) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [lastPath, setLastPath] = useState(pathname);
 
@@ -29,13 +28,6 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
     setMobileOpen(false);
     setMobileSection(null);
   }
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -66,18 +58,14 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
       : item.children?.some((c) => pathname === c.href || pathname.startsWith(c.href + "/"));
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all ${
-        scrolled || mobileOpen ? "bg-cream/95 shadow-sm backdrop-blur" : "bg-cream/70 backdrop-blur-sm"
-      }`}
-    >
-      <div className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-rose to-gold" aria-hidden />
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-cream">
+      <div className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-rose" aria-hidden />
+      <div className="mx-auto flex h-[92px] max-w-[90rem] items-center justify-between px-5 sm:px-8 xl:px-[4.5rem]">
         <div onClick={close}>
-          <Logo text={logoText} homeLabel={labels.logoHome} />
+          <Logo text={logoText} tagline={tagline} homeLabel={labels.logoHome} />
         </div>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={labels.mainNav}>
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-[34px]" aria-label={labels.mainNav}>
           {navigation.map((item) =>
             item.children ? (
               <div
@@ -94,8 +82,8 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
                     const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
                     setOpenMenu((open) => (!mouse && open === item.label ? null : item.label));
                   }}
-                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 xl:px-4 py-2 text-sm font-medium transition hover:text-rose-deep focus-visible:text-rose-deep ${
-                    isActive(item) ? "text-rose-deep" : "text-ink"
+                  className={`flex items-center gap-1 whitespace-nowrap py-2 text-sm font-medium xl:text-[15px] transition hover:text-rose-deep focus-visible:text-rose-deep ${
+                    isActive(item) ? "text-rose-deep" : "text-plum"
                   }`}
                   aria-haspopup="true"
                   aria-expanded={openMenu === item.label}
@@ -126,18 +114,19 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
                 key={item.label}
                 href={item.href!}
                 onClick={close}
-                className={`whitespace-nowrap rounded-full px-2 xl:px-4 py-2 text-sm font-medium transition hover:text-rose-deep ${
-                  isActive(item) ? "text-rose-deep" : "text-ink"
+                className={`whitespace-nowrap py-2 text-sm font-medium xl:text-[15px] transition hover:text-rose-deep ${
+                  isActive(item) ? "text-rose-deep" : "text-plum"
                 }`}
               >
                 {item.label}
               </Link>
             ),
           )}
-          <Link href={cta.href} className="ml-1 xl:ml-3 whitespace-nowrap rounded-full shine bg-rose px-4 xl:px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose/30 transition hover:bg-rose-deep">
-            {cta.label}
-          </Link>
         </nav>
+
+        <Link href={cta.href} className="shine hidden whitespace-nowrap rounded-full bg-rose px-5 py-3.5 text-sm font-bold text-white shadow-soft transition hover:bg-rose-deep lg:inline-flex xl:px-7 xl:text-[15px]">
+          {cta.label}
+        </Link>
 
         <button
           className="flex h-11 w-11 items-center justify-center rounded-full border border-rose/40 text-plum lg:hidden"
@@ -152,7 +141,7 @@ export default function Header({ logoText, navigation, cta, labels }: HeaderData
       </div>
 
       {mobileOpen && (
-        <div className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-cream px-5 pb-10 pt-2 lg:hidden">
+        <div className="absolute inset-x-0 top-full h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain bg-cream px-5 pb-10 pt-2 lg:hidden">
           <ul className="divide-y divide-rose/20">
             {navigation.map((item) => (
               <li key={item.label}>

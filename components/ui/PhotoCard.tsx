@@ -13,7 +13,7 @@ export function PhotoCard({ href, src, title, sub, ratio = "aspect-[4/5]", index
       </div>
     </>
   );
-  const cls = `lift group relative block ${ratio} overflow-hidden rounded-3xl bg-sand shadow-lg shadow-rose/10`;
+  const cls = `lift group relative block ${ratio} overflow-hidden rounded-[28px] bg-sand`;
   // wrapper carries the scroll reveal so it never fights the card's hover lift
   return (
     <div data-reveal style={{ "--d": `${(index % 5) * 110}ms` } as React.CSSProperties}>

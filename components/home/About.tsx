@@ -1,39 +1,39 @@
 import Image from "next/image";
-import { Container, Eyebrow, Button } from "@/components/ui";
-import { common, pages } from "@/data";
+import { Button, Container, Eyebrow } from "@/components/ui";
+import { pages } from "@/data";
 
 export default function About() {
-  const { About: about } = pages.home;
+  const about = pages.home.About;
   return (
-    <section className="py-14 sm:py-24">
-      <Container className="grid items-center gap-14 lg:grid-cols-2">
-        <div data-reveal="left" className="relative pb-10 pr-6 sm:pr-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-            <Image src={about.image} alt={about.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+    <section className="py-16 lg:py-[6.875rem]">
+      <Container className="grid items-center gap-12 lg:grid-cols-[600fr_616fr] lg:gap-20">
+        <div className="relative aspect-[5/4] w-full">
+          <div data-reveal="wipe" className="absolute left-0 top-0 h-[87.5%] w-[86%] overflow-hidden rounded-[2rem] lg:rounded-[36px]">
+            <Image src={about.image} alt={about.imageAlt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
           </div>
-          <div className="absolute bottom-0 right-0 aspect-square w-2/5 overflow-hidden rounded-[2rem] border-8 border-white shadow-xl">
-            <Image src={about.inset} alt="" fill sizes="18rem" className="object-cover" />
+          <div data-reveal="pop" style={{ "--d": "500ms" } as React.CSSProperties} className="absolute left-[58%] top-[45.8%] w-[41.333%]">
+            <div className="float rounded-[28px] bg-white p-1.5 shadow-soft sm:p-2">
+            <div className="relative aspect-square overflow-hidden rounded-[22px]">
+              <Image src={about.inset} alt="" fill sizes="(min-width: 1024px) 232px, 40vw" className="object-cover" />
+            </div>
+            </div>
           </div>
         </div>
         <div data-reveal="right">
           <Eyebrow>{about.eyebrow}</Eyebrow>
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <h2 className="mt-6 text-3xl font-bold leading-[1.2] sm:text-4xl lg:text-[3.125rem]">
             {about.title} <span className="text-rose">{about.accent}</span>
           </h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed sm:text-lg">{about.text}</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {about.badges.map((badge) => (
-              <div key={badge.label} className="lift flex items-center gap-4 rounded-2xl bg-mist p-5 font-semibold text-plum">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-rose-deep shadow-sm">
-                  <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d={common.Icons.badges[badge.icon]} />
-                  </svg>
-                </span>
+          <p className="mt-6 text-base leading-[30px] sm:text-lg">{about.text}</p>
+          <ul className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+            {about.badges.map((badge, i) => (
+              <li key={badge.label} data-reveal="pop" style={{ "--d": `${300 + i * 180}ms` } as React.CSSProperties} className="flex items-center gap-3.5 font-semibold text-plum">
+                <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-soft"><span className="h-3.5 w-3.5 rounded-full bg-rose" /></span>
                 {badge.label}
-              </div>
+              </li>
             ))}
-          </div>
-          <div className="mt-9"><Button href={about.button.href}>{about.button.label} →</Button></div>
+          </ul>
+          <div className="mt-7"><Button href={about.button.href}>{about.button.label} →</Button></div>
         </div>
       </Container>
     </section>

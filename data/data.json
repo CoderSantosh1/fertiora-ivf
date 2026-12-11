@@ -107,11 +107,12 @@
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "logoHome": "home"
-      }
+      },
+      "tagline": "Fertility & IVF Centre"
     },
     "Footer": {
-      "logoText": "Fertiora Fertility",
-      "description": "A compassionate sanctuary dedicated to nurturing hope and guiding your journey to parenthood with advanced science and gentle, personalised care.",
+      "logoText": "Fertiora",
+      "description": "Advanced fertility science with deeply personal care, for every family we meet.",
       "phone": "+1-0000000000",
       "phoneHref": "tel:+1-0000000000",
       "email": "info@xyz.com",
@@ -224,21 +225,23 @@
         "title": "Contact",
         "address": "240 Bellevue Arch, Suite 100"
       },
-      "image": "/images/ivf/footer-family.webp",
+      "image": "/images/figma/footer-newborn.webp",
       "imageAlt": "Parents holding their newborn"
     },
     "CtaBanner": {
-      "image": "/images/ivf/cta-baby.webp",
+      "image": "/images/figma/cta-baby.webp",
       "title": "Begin your",
       "accent": "family story",
       "primary": {
-        "label": "Book Consultation",
+        "label": "Book Your Consultation",
         "href": "/book-consultation"
       },
       "secondary": {
-        "label": "View Success Rates",
+        "label": "View success rates",
         "href": "/resources/success-rates"
-      }
+      },
+      "eyebrow": "Your journey starts here",
+      "text": "Meet our fertility specialists and get a care plan built around you and your family."
     },
     "NotFound": {
       "code": "404",
@@ -247,7 +250,7 @@
         "label": "Back home",
         "href": "/"
       },
-      "image": "/images/ivf/cta-baby.webp"
+      "image": "/images/figma/cta-baby.webp"
     },
     "Labels": {
       "breadcrumbHome": "Home",
@@ -312,7 +315,7 @@
           "Age-related fertility decline"
         ],
         "shortTitle": "IVF",
-        "image": "/images/ivf/ivf.webp"
+        "image": "/images/figma/ivf.webp"
       },
       {
         "slug": "iui",
@@ -351,7 +354,7 @@
           "Ovulation concerns"
         ],
         "shortTitle": "IUI",
-        "image": "/images/ivf/iui.webp"
+        "image": "/images/figma/iui.webp"
       },
       {
         "slug": "icsi",
@@ -390,7 +393,7 @@
           "Genetic testing cycles"
         ],
         "shortTitle": "ICSI",
-        "image": "/images/ivf/icsi.webp"
+        "image": "/images/figma/icsi.webp"
       },
       {
         "slug": "egg-freezing",
@@ -429,7 +432,7 @@
           "No current partner"
         ],
         "shortTitle": "Egg Freezing",
-        "image": "/images/ivf/egg-freezing.webp"
+        "image": "/images/figma/egg-freezing.webp"
       },
       {
         "slug": "embryo-freezing",
@@ -468,7 +471,7 @@
           "Future siblings"
         ],
         "shortTitle": "Embryo Freezing",
-        "image": "/images/ivf/embryo-freezing.webp"
+        "image": "/images/figma/embryo-freezing.webp"
       }
     ],
     "services": [
@@ -504,7 +507,7 @@
           "Planning ahead"
         ],
         "shortTitle": "Assessment",
-        "image": "/images/ivf/assessment.webp"
+        "image": "/images/figma/step-consultation.webp"
       },
       {
         "slug": "testing",
@@ -538,7 +541,7 @@
           "Family genetic history"
         ],
         "shortTitle": "Testing",
-        "image": "/images/ivf/blood-test.webp"
+        "image": "/images/figma/step-testing.webp"
       },
       {
         "slug": "consultation",
@@ -572,7 +575,7 @@
           "International patients"
         ],
         "shortTitle": "Consultation",
-        "image": "/images/ivf/consultation.webp"
+        "image": "/images/figma/about-doctor.webp"
       },
       {
         "slug": "donor-programs",
@@ -607,7 +610,7 @@
           "Genetic concerns"
         ],
         "shortTitle": "Donor Programs",
-        "image": "/images/ivf/donor.webp"
+        "image": "/images/figma/about-couple.webp"
       }
     ],
     "doctors": [
@@ -668,12 +671,13 @@
     ],
     "testimonials": [
       {
-        "name": "The Harrison Family",
-        "note": "Parents to baby Liam, 6 months",
-        "text": "After 4 years of trying, Fertiora gave us the family we dreamed of. The doctors didn't just provide treatment — they provided unconditional care.",
+        "name": "Priya & Arjun Mehta",
+        "note": "Parents to baby Aarav, IVF 2025",
+        "text": "After four years of trying, the Fertiora team stayed with us through every scan and every wait. Our coordinator explained each step clearly and always picked up when we called. Today we hold our son Aarav.",
         "treatment": "IVF",
-        "image": "/images/testimonials/t1.webp",
-        "rating": 5
+        "image": "/images/figma/story-family.webp",
+        "rating": 5,
+        "avatar": "/images/figma/story-avatar.webp"
       },
       {
         "name": "Elena & Sofia",
@@ -723,7 +727,7 @@
         "category": "Clinical Guide",
         "date": "November 12, 2026",
         "read": "6 min read",
-        "excerpt": "What happens week by week, what to expect emotionally and physically, and how our specialists support you at every milestone.",
+        "excerpt": "What happens at each stage, how long it takes, and how to look after yourself along the way.",
         "body": [
           "Beginning IVF can feel overwhelming, but knowing the road ahead makes every step gentler. Your journey begins with a consultation where your specialist reviews your history and designs a protocol around you.",
           "Stimulation usually lasts 10–12 days. You will visit the clinic several times for ultrasounds and bloodwork so we can fine-tune your medication.",
@@ -731,7 +735,7 @@
           "Embryos then grow in our laboratory. When ready, the best embryo is transferred in a quick, comfortable visit, followed by a pregnancy test about two weeks later.",
           "Whatever the outcome, our team and counsellors are with you the whole way."
         ],
-        "image": "/images/ivf/first-cycle.webp",
+        "image": "/images/figma/article-guide.webp",
         "author": "Dr. Elena Vance",
         "authorRole": "Chief Medical Director",
         "authorImage": "/images/doctors/doctor-1.webp"
@@ -749,7 +753,7 @@
           "Freezing is not a guarantee, but it can offer real peace of mind and flexibility.",
           "Book an assessment to discuss your personal timeline with a specialist."
         ],
-        "image": "/images/ivf/explain.webp",
+        "image": "/images/figma/egg-freezing.webp",
         "author": "Dr. Thomas Lin"
       },
       {
@@ -765,7 +769,7 @@
           "Moderating caffeine and alcohol, staying active and sleeping well all play a part.",
           "Always speak with your specialist before starting supplements."
         ],
-        "image": "/images/ivf/healthy-meal.webp",
+        "image": "/images/figma/hero.webp",
         "author": "Sarah Jenkins, Nutritionist"
       },
       {
@@ -780,7 +784,7 @@
           "Counselling, mindfulness and honest conversations with your partner can all help.",
           "Our on-site counsellors are available to every patient at no extra charge."
         ],
-        "image": "/images/banners/services.webp",
+        "image": "/images/figma/iui.webp",
         "author": "Elena Ray, Wellness Counselor"
       },
       {
@@ -796,7 +800,7 @@
           "Treatments like ICSI can overcome even severe male-factor issues.",
           "Early testing saves time and reduces anxiety for both partners."
         ],
-        "image": "/images/ivf/male-fertility.webp"
+        "image": "/images/figma/icsi.webp"
       },
       {
         "slug": "frozen-embryo-transfer-explained",
@@ -810,7 +814,7 @@
           "A frozen transfer lets your body recover from stimulation and your uterus be perfectly prepared.",
           "Many patients find the process calmer and gentler than a fresh cycle."
         ],
-        "image": "/images/ivf/transfer.webp"
+        "image": "/images/figma/embryo-freezing.webp"
       }
     ],
     "faqs": [
@@ -843,37 +847,37 @@
       {
         "title": "Initial Consultation",
         "text": "Review your history and set goals.",
-        "image": "/images/ivf/consultation.webp"
+        "image": "/images/figma/step-consultation.webp"
       },
       {
         "title": "Testing & Planning",
         "text": "Tests that shape your protocol.",
-        "image": "/images/ivf/planning.webp"
+        "image": "/images/figma/step-testing.webp"
       },
       {
         "title": "Ovarian Stimulation",
         "text": "10–12 days of monitored medication.",
-        "image": "/images/ivf/stimulation-belly.webp"
+        "image": "/images/figma/step-stimulation.webp"
       },
       {
         "title": "Egg Retrieval",
         "text": "A short procedure, light sedation.",
-        "image": "/images/ivf/retrieval.webp"
+        "image": "/images/figma/step-retrieval.webp"
       },
       {
         "title": "Fertilisation & Culture",
         "text": "Embryos grow in our laboratory.",
-        "image": "/images/ivf/icsi.webp"
+        "image": "/images/figma/icsi.webp"
       },
       {
         "title": "Embryo Transfer",
         "text": "A calm, quick visit.",
-        "image": "/images/ivf/transfer.webp"
+        "image": "/images/figma/embryo-freezing.webp"
       },
       {
         "title": "Pregnancy Test",
         "text": "A blood test about two weeks later.",
-        "image": "/images/ivf/pregnancy-test.webp"
+        "image": "/images/figma/about-couple.webp"
       }
     ],
     "successRates": [
@@ -906,9 +910,9 @@
         "title": "Advanced IVF",
         "accent": "Solutions Today",
         "text": "25 years of science and care under one roof.",
-        "image": "/images/home/hero-sofa.webp",
-        "imageAlt": "A man serving milk and fruit to his pregnant partner on a sofa",
-        "imagePosition": "60% 30%"
+        "image": "/images/figma/hero.webp",
+        "imageAlt": "An expecting couple on a sofa with a glass of milk and a bowl of fruit",
+        "tall": true
       },
       "About": {
         "eyebrow": "About Fertiora",
@@ -929,9 +933,9 @@
           "label": "Our Story",
           "href": "/about"
         },
-        "image": "/images/ivf/couple.webp",
-        "imageAlt": "An expecting couple, a doctor explaining a treatment plan and a sleeping newborn",
-        "inset": "/images/ivf/consultation.webp"
+        "image": "/images/figma/about-couple.webp",
+        "imageAlt": "An expecting couple holding each other at home",
+        "inset": "/images/figma/about-doctor.webp"
       },
       "Treatments": {
         "eyebrow": "Treatments",
@@ -970,66 +974,40 @@
           {
             "title": "Initial Consultation",
             "text": "Comprehensive discussion and a tailored fertility roadmap.",
-            "image": "/images/ivf/consultation.webp"
+            "image": "/images/figma/step-consultation.webp"
           },
           {
             "title": "Testing & Planning",
             "text": "Personalised diagnostic mapping and health analysis.",
-            "image": "/images/ivf/planning.webp"
+            "image": "/images/figma/step-testing.webp"
           },
           {
             "title": "Ovarian Stimulation",
             "text": "Monitored cycle optimisation with gentle care.",
-            "image": "/images/ivf/stimulation-belly.webp"
+            "image": "/images/figma/step-stimulation.webp"
           },
           {
             "title": "Retrieval & Fertilisation",
             "text": "Precise, expert laboratory procedures to create your family.",
-            "image": "/images/ivf/ivf.webp"
+            "image": "/images/figma/step-retrieval.webp"
           }
-        ]
-      },
-      "Services": {
-        "eyebrow": "Services",
-        "title": "Support at",
-        "accent": "every step",
-        "image": "/images/home/services.webp",
-        "imageAlt": "Our doctor talking with an expecting couple in a bright arched room",
-        "rows": [
-          {
-            "slug": "assessment",
-            "text": "Comprehensive health & fertility evaluation.",
-            "image": "/images/home/service-assessment.webp"
-          },
-          {
-            "slug": "testing",
-            "text": "Advanced diagnostic screening & hormone mapping.",
-            "image": "/images/home/service-testing.webp"
-          },
-          {
-            "slug": "consultation",
-            "text": "Personalised treatment planning & clinical guidance.",
-            "image": "/images/home/service-consultation.webp"
-          },
-          {
-            "slug": "donor-programs",
-            "text": "Compassionate donor & surrogacy options.",
-            "image": "/images/home/service-donor-programs.webp"
-          }
-        ]
+        ],
+        "text": "Four clear stages, one care team beside you the whole way. You always know what comes next.",
+        "image": "/images/figma/step-consultation.webp",
+        "imageAlt": "A fertility doctor explaining a treatment plan to a couple",
+        "chip": {
+          "title": "One care team",
+          "text": "From first visit to embryo transfer"
+        }
       },
       "Testimonials": {
         "eyebrow": "Family Stories",
-        "title": "Families we are",
-        "accent": "proud of",
-        "text": "Real stories, real hope — from parents who found their miracle with Fertiora.",
-        "button": {
-          "label": "Read all success stories",
-          "href": "/resources/testimonials"
-        },
+        "title": "Real stories from",
+        "accent": "our Fertiora families",
+        "score": "4.9",
+        "caption": "From 2,000+ families, rated by our parents",
         "previous": "Previous story",
-        "next": "Next story",
-        "goTo": "Show story"
+        "next": "Next story"
       },
       "Blog": {
         "eyebrow": "Fertility Journal & Insights",
@@ -1048,7 +1026,7 @@
         "title": "About"
       },
       "PageBanner": {
-        "image": "/images/banners/about.webp",
+        "image": "/images/figma/about-couple.webp",
         "eyebrow": "About Fertiora",
         "title": "Guided by Science,",
         "accent": "Led by Heart.",
@@ -1063,7 +1041,7 @@
         "title": "25 years of",
         "accent": "trusted care",
         "text": "Founded in 1999. Three clinics. Thousands of families.",
-        "image": "/images/ivf/couple.webp",
+        "image": "/images/figma/story-family.webp",
         "imageAlt": "An expecting couple, a doctor explaining a treatment plan and a sleeping newborn",
         "stats": [
           {
@@ -1091,17 +1069,17 @@
           {
             "title": "Science",
             "text": "Evidence-based protocols and an advanced lab.",
-            "image": "/images/ivf/microscope.webp"
+            "image": "/images/figma/about-doctor.webp"
           },
           {
             "title": "Heart",
             "text": "Unhurried, compassionate care.",
-            "image": "/images/ivf/couple.webp"
+            "image": "/images/figma/icsi.webp"
           },
           {
             "title": "Honesty",
             "text": "Clear expectations, transparent costs.",
-            "image": "/images/ivf/explain.webp"
+            "image": "/images/figma/about-couple.webp"
           }
         ]
       }
@@ -1111,7 +1089,7 @@
         "title": "Our Doctors"
       },
       "PageBanner": {
-        "image": "/images/banners/doctors.webp",
+        "image": "/images/figma/step-consultation.webp",
         "eyebrow": "Our Specialists",
         "title": "Meet the team",
         "accent": "behind your care",
@@ -1123,7 +1101,7 @@
         "text": "Specialists who stay with you at every step."
       },
       "Band": {
-        "image": "/images/ivf/consultation.webp",
+        "image": "/images/figma/ivf.webp",
         "title": "Talk to a",
         "accent": "specialist",
         "button": {
@@ -1183,7 +1161,7 @@
         "title": "IVF Process"
       },
       "PageBanner": {
-        "image": "/images/home/services.webp",
+        "image": "/images/figma/step-stimulation.webp",
         "eyebrow": "Resources",
         "title": "The IVF process,",
         "accent": "step by step",
@@ -1200,7 +1178,7 @@
       "image": "/images/ivf/icsi.webp",
       "imageAlt": "Embryologists working at a microscope",
       "Band": {
-        "image": "/images/ivf/icsi.webp",
+        "image": "/images/figma/embryo-freezing.webp",
         "title": "Start your",
         "accent": "first step",
         "button": {
@@ -1214,7 +1192,7 @@
         "title": "Success Rates"
       },
       "PageBanner": {
-        "image": "/images/banners/doctors.webp",
+        "image": "/images/figma/story-family.webp",
         "eyebrow": "Resources",
         "title": "Our",
         "accent": "success rates",
@@ -1226,9 +1204,10 @@
             "label": "Success Rates"
           }
         ],
-        "text": "Honest numbers, by age group."
+        "text": "Honest numbers, by age group.",
+        "imagePosition": "center 25%"
       },
-      "image": "/images/testimonials/t3.webp",
+      "image": "/images/figma/footer-newborn.webp",
       "imageAlt": "A father carrying his smiling child on his shoulders",
       "disclaimer": "Illustrative figures only. Your specialist will discuss your personal chances."
     },
@@ -1237,7 +1216,7 @@
         "title": "FAQs"
       },
       "PageBanner": {
-        "image": "/images/ivf/planning.webp",
+        "image": "/images/figma/step-testing.webp",
         "eyebrow": "Resources",
         "title": "Frequently asked",
         "accent": "questions",
@@ -1251,7 +1230,7 @@
         ],
         "text": "Quick answers to what families ask us most."
       },
-      "image": "/images/ivf/explain.webp",
+      "image": "/images/figma/about-doctor.webp",
       "imageAlt": "A doctor explaining a treatment to a patient"
     },
     "testimonials": {
@@ -1259,7 +1238,7 @@
         "title": "Testimonials"
       },
       "PageBanner": {
-        "image": "/images/ivf/couple.webp",
+        "image": "/images/figma/footer-newborn.webp",
         "eyebrow": "Resources",
         "title": "Stories from",
         "accent": "our families",
@@ -1271,7 +1250,8 @@
             "label": "Testimonials"
           }
         ],
-        "text": "Real journeys, in our families' own words."
+        "text": "Real journeys, in our families' own words.",
+        "imagePosition": "center 25%"
       }
     },
     "contact": {
@@ -1279,7 +1259,7 @@
         "title": "Contact Us"
       },
       "PageBanner": {
-        "image": "/images/ivf/first-cycle.webp",
+        "image": "/images/figma/step-consultation.webp",
         "eyebrow": "Contact Us",
         "title": "Let's start a",
         "accent": "conversation",
@@ -1290,7 +1270,7 @@
         ],
         "text": "Questions? Our care team is happy to help."
       },
-      "image": "/images/ivf/consultation.webp",
+      "image": "/images/figma/about-doctor.webp",
       "imageAlt": "A doctor in consultation",
       "email": "info@xyz.com",
       "Form": {
@@ -1332,7 +1312,7 @@
         "title": "Blog"
       },
       "PageBanner": {
-        "image": "/images/banners/blog.webp",
+        "image": "/images/figma/article-guide.webp",
         "eyebrow": "Blog",
         "title": "Insights &",
         "accent": "guidance",
@@ -1389,7 +1369,7 @@
           ]
         }
       ],
-      "bannerImage": "/images/ivf/consultation.webp"
+      "bannerImage": "/images/figma/step-consultation.webp"
     },
     "book-consultation": {
       "Metadata": {
@@ -1398,7 +1378,7 @@
       "eyebrow": "Book Consultation",
       "title": "Reserve your",
       "accent": "first visit",
-      "image": "/images/home/services.webp",
+      "image": "/images/figma/about-doctor.webp",
       "imageAlt": "Our doctor welcoming an expecting couple",
       "steps": [
         "Choose a time",

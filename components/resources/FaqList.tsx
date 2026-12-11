@@ -12,7 +12,7 @@ export default function FaqList() {
         </div>
         <div className="space-y-4">
         {shared.faqs.map((f, i) => (
-          <details key={f.q} data-reveal style={{ "--d": `${i * 80}ms` } as React.CSSProperties} className="group rounded-2xl border border-rose/25 bg-white p-6 open:shadow-md">
+          <details key={f.q} data-reveal style={{ "--d": `${i * 80}ms` } as React.CSSProperties} className="group rounded-2xl border border-line bg-white p-6 open:shadow-md">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-plum">
               {f.q}
               <span className="text-2xl text-rose transition group-open:rotate-45">+</span>

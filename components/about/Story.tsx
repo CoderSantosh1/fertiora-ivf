@@ -15,7 +15,7 @@ export default function Story() {
           <SectionHeading title={story.title} accent={story.accent} text={story.text} />
           <dl className="mt-8 grid grid-cols-3 gap-3 text-center">
             {story.stats.map(({ value, label }) => (
-              <div key={label} className="rounded-3xl border border-gold/60 px-1 pb-4 pt-8">
+              <div key={label} className="rounded-3xl border border-line px-1 pb-4 pt-8">
                 <dt className="font-serif text-2xl font-bold text-rose-deep sm:text-3xl"><CountUp value={value} /></dt>
                 <dd className="text-xs uppercase tracking-wider text-ink/60">{label}</dd>
               </div>

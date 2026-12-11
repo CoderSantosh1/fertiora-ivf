@@ -3,8 +3,8 @@
 import { useState } from "react";
 import type { BookingFormData } from "@/data/types";
 
-const field = "mt-1.5 w-full rounded-xl border border-rose/30 bg-white px-4 py-3 text-sm outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/20";
-const chip = "block cursor-pointer rounded-full border border-rose/40 bg-white px-4 py-2 text-sm font-medium text-plum transition hover:border-rose-deep peer-checked:border-rose-deep peer-checked:bg-rose-deep peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-rose";
+const field = "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/20";
+const chip = "block cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-plum transition hover:border-rose-deep peer-checked:border-rose-deep peer-checked:bg-rose-deep peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-rose";
 
 function Chips({ legend, name, options }: { legend: string; name: string; options: string[] }) {
   return (

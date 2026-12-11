@@ -13,7 +13,7 @@ export default function ServiceOverview({ item, heading }: { item: Detail; headi
           <SectionHeading {...heading} />
           <ol className="mt-8">
             {item.steps.map((s, i) => (
-              <li key={s.title} data-reveal="right" style={{ "--d": `${i * 140}ms` } as React.CSSProperties} className="flex items-center gap-6 border-t border-gold/40 py-5">
+              <li key={s.title} data-reveal="right" style={{ "--d": `${i * 140}ms` } as React.CSSProperties} className="flex items-center gap-6 border-t border-line py-5">
                 <span className="font-serif text-3xl font-bold text-rose">0{i + 1}</span>
                 <h3 className="text-2xl font-bold">{s.title}</h3>
               </li>
