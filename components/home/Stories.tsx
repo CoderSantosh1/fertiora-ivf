@@ -42,8 +42,8 @@ export default function Stories({ eyebrow, title, accent, items, score, caption,
             <Image src={photo.avatar ?? photo.image} alt="" fill sizes="4rem" className="object-cover" />
           </span>
           <div className="relative flex gap-3">
-            <button type="button" onClick={() => move(-1)} className={`${arrow} bg-white text-plum hover:bg-rose-soft`} aria-label={previous}>←</button>
-            <button type="button" onClick={() => move(1)} className={`${arrow} bg-rose text-white hover:bg-rose-deep`} aria-label={next}>→</button>
+            <button type="button" onClick={() => move(-1)} className={`${arrow} bg-white text-plum hover:bg-rose-deep`} aria-label={previous}>←</button>
+            <button type="button" onClick={() => move(1)} className={`${arrow} bg-white text-plum hover:bg-rose-deep`} aria-label={next}>→</button>
           </div>
         </div>
       </div>

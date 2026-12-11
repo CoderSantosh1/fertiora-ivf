@@ -113,8 +113,8 @@
     "Footer": {
       "logoText": "Fertiora",
       "description": "Advanced fertility science with deeply personal care, for every family we meet.",
-      "phone": "+1-0000000000",
-      "phoneHref": "tel:+1-0000000000",
+      "phone": "+1 00000000",
+      "phoneHref": "tel:+1 00000000",
       "email": "info@xyz.com",
       "socials": [
         {
@@ -223,7 +223,7 @@
       },
       "contact": {
         "title": "Contact",
-        "address": "240 Bellevue Arch, Suite 100"
+        "address": "240 Bellevue Arch,USA"
       },
       "image": "/images/figma/footer-newborn.webp",
       "imageAlt": "Parents holding their newborn"
@@ -646,8 +646,8 @@
     "locations": [
       {
         "city": "Downtown Sanctuary",
-        "address": "240 Bellevue Arch, Suite 100",
-        "phone": "+1 (555) 010-2400",
+        "address": "240 Bellevue Arch, USA",
+        "phone": "+1 0000000",
         "hours": "Mon–Fri 7am – 6pm, Sat 8am – 1pm",
         "flagship": true,
         "image": "/images/ivf/clinic-reception.webp"
@@ -655,7 +655,7 @@
       {
         "city": "Garden Court",
         "address": "48 Olive Grove Road",
-        "phone": "+1 (555) 010-2410",
+        "phone": "+1 00000000",
         "hours": "Mon–Fri, 9am – 5pm",
         "flagship": false,
         "image": "/images/ivf/clinic-waiting.webp"
@@ -663,7 +663,7 @@
       {
         "city": "Riverside Clinic",
         "address": "9 Riverside Terrace",
-        "phone": "+1 (555) 010-2420",
+        "phone": "+1 00000000",
         "hours": "Mon–Sat, 8am – 4pm",
         "flagship": false,
         "image": "/images/ivf/clinic-room.webp"
