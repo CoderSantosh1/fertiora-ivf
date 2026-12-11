@@ -20,7 +20,6 @@ export default function Services({ eyebrow, title, accent, text, button, image, 
           </div>
           <div>
          
-            <div className="mt-7"><Button href={button.href}>{button.label} →</Button></div>
           </div>
         </div>
 
